@@ -84,10 +84,12 @@ describe <- function(variable) {
        theme = m$theme[1], latency = latency)
 }
 
-entries <- function(vars, max_horizon) {
+# `theme`, when given, replaces the sheet's theme for every variable of the group.
+entries <- function(vars, max_horizon, theme = NULL) {
   out <- lapply(vars, function(v) {
     e <- describe(v)
     e$max_horizon <- max_horizon
+    if (!is.null(theme)) e$theme <- theme
     e[c("duration", "max_horizon", "long_name", "description", "theme", "latency")]
   })
   rlang::set_names(out, vars)
@@ -120,7 +122,9 @@ replace_block <- function(config, group, lines) {
 config <- readLines(config_path)
 config <- replace_block(config, "Water", as_block(entries(water, 35), indent = 4))
 # The longest driver model, cfs (seasonal, 274 days), sets the meteorology horizon; the
-# group's baselines forecast 35 days (`args: {horizon: 35}` in the config).
-config <- replace_block(config, "Meteorology", as_block(entries(meteorology, 274), indent = 4))
+# group's baselines forecast 35 days (`args: {horizon: 35}` in the config). The met station's
+# variables have a theme of their own, meteorology (the sheet calls them physical).
+config <- replace_block(config, "Meteorology",
+                        as_block(entries(meteorology, 274, theme = "meteorology"), indent = 4))
 writeLines(config, config_path)
 message("Water: ", length(water), " variables; Meteorology: ", length(meteorology), " variables.")

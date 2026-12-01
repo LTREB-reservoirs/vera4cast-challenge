@@ -97,6 +97,10 @@ themes:
     title: Biological
     thumbnail_link: 'https://raw.githubusercontent.com/LTREB-reservoirs/vera4cast-challenge/main/challenge/images/bvr_platform_green_close.jpg'
     thumbnail_title: 'Algal bloom at Beaverdam Reservoir'
+  meteorology:
+    title: Meteorology
+    thumbnail_link: 'https://raw.githubusercontent.com/LTREB-reservoirs/vera4cast-challenge/main/challenge/images/fcr_scenic.jpg'
+    thumbnail_title: 'Falling Creek Reservoir, where the met station stands on the dam'
 
 # TARGET GROUPS --------------------------------------------------------------
 # A group is one targets script and its file: Water (in-situ observations at fcre and bvre, and
@@ -862,70 +866,70 @@ target_groups:
         max_horizon: 274
         long_name: "Photosynthetically_Active_Radiation"
         description: "Daily mean PAR"
-        theme: "physical"
+        theme: "meteorology"
         latency: "~ 1 day"
       BP_kPa_mean:
         duration: "P1D"
         max_horizon: 274
         long_name: "surface_pressure"
         description: "Daily mean surface pressure"
-        theme: "physical"
+        theme: "meteorology"
         latency: "~ 1 day"
       AirTemp_C_mean:
         duration: "P1D"
         max_horizon: 274
         long_name: "Air_temperature"
         description: "Daily mean air temperature"
-        theme: "physical"
+        theme: "meteorology"
         latency: "~ 1 day"
       RH_percent_mean:
         duration: "P1D"
         max_horizon: 274
         long_name: "Relative_humdity"
         description: "Daily mean relative humidity"
-        theme: "physical"
+        theme: "meteorology"
         latency: "~ 1 day"
       WindSpeed_ms_mean:
         duration: "P1D"
         max_horizon: 274
         long_name: "Wind_speed"
         description: "Daily mean wind speed"
-        theme: "physical"
+        theme: "meteorology"
         latency: "~ 1 day"
       WindDir_degrees_mean:
         duration: "P1D"
         max_horizon: 274
         long_name: "Wind_direction"
         description: "Daily mean wind direction"
-        theme: "physical"
+        theme: "meteorology"
         latency: "~ 1 day"
       ShortwaveRadiationUp_Wm2_mean:
         duration: "P1D"
         max_horizon: 274
         long_name: "Shortwave_radiation"
         description: "Daily mean shortwave radiation"
-        theme: "physical"
+        theme: "meteorology"
         latency: "~ 1 day"
       InfraredRadiationUp_Wm2_mean:
         duration: "P1D"
         max_horizon: 274
         long_name: "Longwave_radiation"
         description: "Daily mean longwave radiation"
-        theme: "physical"
+        theme: "meteorology"
         latency: "~ 1 day"
       Albedo_Wm2_mean:
         duration: "P1D"
         max_horizon: 274
         long_name: "Albedo"
         description: "Daily mean surface albedo"
-        theme: "physical"
+        theme: "meteorology"
         latency: "~ 1 day"
       Rain_mm_sum:
         duration: "P1D"
         max_horizon: 274
         long_name: "Precipitation"
         description: "Daily sum of precipitation"
-        theme: "physical"
+        theme: "meteorology"
         latency: "~ 1 day"
     # END GENERATED group_vars: Meteorology
 
