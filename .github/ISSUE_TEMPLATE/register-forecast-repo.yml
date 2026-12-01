@@ -1,0 +1,30 @@
+# Issue form for registering a forecast repository (from the engine's inst/issue_forms). The
+# label must stay `register-repo`: the register workflow only runs on issues that have it. The
+# answer must stay under the heading "Repository". VERA reads forecasts from repositories only
+# (submissions$bucket$public is false), so the form has no "Forecast files" choice.
+name: Register a model repository
+description: Register the public repository that holds your model's forecasts.
+title: "Register model repository"
+labels: ["register-repo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every model needs a **public** repository (GitHub, GitLab, Bitbucket,
+        Codeberg or Hugging Face) with a `challenge-model.yaml` at the top that names this
+        challenge, your `model_id` and your model's metadata.
+
+        Commit your forecasts (`.csv`, `.csv.gz` or `.parquet`) to the folder named in
+        `challenge-model.yaml`, such as `forecasts/`; file names are free. Forecasts use the
+        v2 format, with `z` and `z_ref` for positions (not `depth_m`).
+
+        A bot checks the repository and replies here within a few minutes. If it finds a
+        problem, fix it and edit this issue to try again.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      description: The repository's address, as `owner/name` (GitHub) or `https://host/owner/name`, such as `https://huggingface.co/datasets/owner/name`.
+      placeholder: your-account/your-forecasts
+    validations:
+      required: true

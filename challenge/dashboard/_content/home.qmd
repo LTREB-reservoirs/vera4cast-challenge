@@ -1,0 +1,16 @@
+Welcome to the Virginia Ecoforecast Reservoir Analysis (VERA) Forecasting Challenge, hosted by
+the Virginia Tech Center for Ecosystem Forecasting
+([CEF](https://www.ecoforecast.centers.vt.edu/)) as part of the
+[Virginia Reservoirs LTREB](https://www.ltreb-reservoirs.org/) program. We invite you to submit
+forecasts: they are scored and catalogued automatically.
+
+**Why a forecasting challenge?** We use forecasts to compare the predictability of physical,
+chemical and biological variables across changing environmental conditions, to find the
+fundamental predictability of freshwater ecosystems. The challenge is one part of the Virginia
+Reservoirs LTREB project, which monitors two connected drinking-water reservoirs with contrasting
+dissolved oxygen conditions, Falling Creek Reservoir (`fcre`) and Beaverdam Reservoir (`bvre`),
+and the stream that flows into Falling Creek (`tubr`).
+
+This is version 2 of the challenge. Variables measured at several depths have a row per
+position, given by `z` and `z_ref`; see [what to forecast](targets.qmd) and the
+[instructions](instructions.qmd).

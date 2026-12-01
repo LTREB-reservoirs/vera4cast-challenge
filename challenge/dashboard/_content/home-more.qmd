@@ -1,0 +1,19 @@
+## Contact
+
+`r settings$contact_email`
+
+```{r results = "asis"}
+# The challenge's `citations`: one entry each.
+citations <- dashboard_citations(cfg)
+if (length(citations) > 0) {
+  cat("## ", if (length(citations) > 1) "Citations" else "Citation", "\n\n",
+      citations_markdown(cfg), "\n", sep = "")
+}
+```
+
+## Acknowledgement
+
+This material is based upon work supported by the National Science Foundation under Grant
+DEB-2327030. Any opinions, findings, and conclusions or recommendations expressed in this
+material are those of the author(s) and do not necessarily reflect the views of the National
+Science Foundation.

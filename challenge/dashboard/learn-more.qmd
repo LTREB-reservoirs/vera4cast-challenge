@@ -1,0 +1,22 @@
+---
+title: "Learn more"
+---
+
+## Research from the VERA team
+
+Publications about [forecasting and modeling](https://www.ltreb-reservoirs.org/products/#publications-forecasting-and-modeling)
+from the Virginia Reservoirs LTREB project.
+
+## The data
+
+The observations come from the Virginia Reservoirs LTREB project's monitoring of Falling Creek
+and Beaverdam Reservoirs: high-frequency sensors published in near real time on GitHub
+([FLARE-forecast](https://github.com/FLARE-forecast)) and quality-controlled data published in
+the [Environmental Data Initiative](https://portal.edirepository.org) repository.
+
+## Version 1
+
+The first version of the challenge (2023 to 2026) used a `depth_m` column instead of `z` and
+`z_ref`, and took submissions through a submissions bucket with the `vera4castHelpers`
+package. Its forecasts and scores stay at
+[www.ltreb-reservoirs.org/vera4cast](https://www.ltreb-reservoirs.org/vera4cast/).

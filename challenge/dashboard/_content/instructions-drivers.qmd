@@ -1,0 +1,12 @@
+If you want to use weather forecasts as model inputs, there are two sources:
+
+- **NOAA GEFS from dynamical.org.** The [challenge tools](https://github.com/eco4cast/challenge-ci/tree/main/tools/python)
+  read NOAA GEFS weather at the sites from [dynamical.org](https://dynamical.org): the weather
+  the sites had and each ensemble member's forecast (`challenge weather` in Python,
+  `weather_history()` and `weather_forecast()` in R).
+- **Open-Meteo.** The R package [RopenMeteo](https://github.com/FLARE-forecast/RopenMeteo) reads
+  ensemble and seasonal weather forecasts through the [open-meteo.com](https://open-meteo.com)
+  API. The challenge organizers submit eight Open-Meteo models (`gfs_seamless`, `icon_seamless`,
+  `gem_global`, `ecmwf_ifs04`, `bom_access_global_ensemble`, `ecmwf_aifs025`,
+  `ukmo_global_ensemble_20km` and the seasonal `cfs`) as forecasts of the Meteorology variables
+  at `fcre`, so their forecasts and scores are in the challenge's data like any model's.
