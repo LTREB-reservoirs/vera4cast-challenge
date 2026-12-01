@@ -58,7 +58,7 @@ Secrets (Settings → Secrets and variables → Actions):
 | Secret | What |
 |---|---|
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | the OSN key for `bio230121-bucket01` (main store, scratch and the organizers' submissions folder) |
-| `EDI_ACCESS_KEY` | the EDI data portal, for the targets scripts (named in `ci$targets_secrets`; passed from engine v0.2.0-rc.3) |
+| `EDI_ACCESS_KEY` | the EDI data portal, for the targets scripts (named in `ci$targets_secrets`; passed from engine v0.2.0-rc.4) |
 | `WORKFLOW_TOKEN` | optional, for the update-engine workflow |
 
 Then build the image (Actions → challenge-image), turn on GitHub Pages (the `gh-pages` branch),
