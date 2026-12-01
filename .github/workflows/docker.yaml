@@ -22,7 +22,10 @@ permissions:
 
 jobs:
   run:
-    uses: rqthomas/challenge-ci/.github/workflows/_docker.yaml@v0.2.0-rc.1
+    uses: rqthomas/challenge-ci/.github/workflows/_docker.yaml@v0.2.0-rc.3
     with:
       dry_run: ${{ inputs.dry_run || false }}
-    secrets: inherit
+    secrets:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      PAT: ${{ secrets.PAT }}
