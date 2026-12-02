@@ -1,0 +1,147 @@
+{
+  "id": "targets",
+  "description": "The targets are observations that can be used to evaluate and build forecasts. We provide the code to access different targets as an asset.",
+  "stac_version": "1.0.0",
+  "license": "CC0-1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+  ],
+  "type": "Collection",
+  "links": [
+    {
+      "rel": "parent",
+      "type": "application/json",
+      "href": "../catalog.json"
+    },
+    {
+      "rel": "root",
+      "type": "application/json",
+      "href": "../catalog.json"
+    },
+    {
+      "rel": "self",
+      "type": "application/json",
+      "href": "collection.json"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.22541/essoar.15011733/v1"
+    },
+    {
+      "rel": "about",
+      "type": "text/html",
+      "href": "https://ltreb-reservoirs.github.io/vera4cast-challenge/",
+      "title": "Virginia Ecoforecast Reservoir Analysis"
+    },
+    {
+      "rel": "describedby",
+      "type": "text/html",
+      "href": "https://ltreb-reservoirs.github.io/vera4cast-challenge/",
+      "title": "Virginia Ecoforecast Reservoir Analysis Forecasting Challenge"
+    }
+  ],
+  "title": "Targets",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [-79.8372, 37.3032, -79.8159, 37.3129]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2013-03-07T00:00:00Z",
+          "2026-12-02T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "table:columns": [
+    {
+      "name": "project_id",
+      "type": "character",
+      "description": "unique project identifier"
+    },
+    {
+      "name": "site_id",
+      "type": "character",
+      "description": "unique site identifier"
+    },
+    {
+      "name": "datetime",
+      "type": ["POSIXct", "POSIXt"],
+      "description": "datetime of the observed value (ISO 8601)"
+    },
+    {
+      "name": "duration",
+      "type": "character",
+      "description": "temporal duration of target (hourly = PT1H, daily = P1D, etc.); follows ISO 8601 duration convention"
+    },
+    {
+      "name": "z",
+      "type": "numeric",
+      "description": "Vertical position in metres, measured as z_ref says; empty for a variable with no position"
+    },
+    {
+      "name": "z_ref",
+      "type": "character",
+      "description": "What z is measured from: depth_m (down from the surface) or height_m (up from the bottom); empty when z is empty"
+    },
+    {
+      "name": "variable",
+      "type": "character",
+      "description": "observation variable"
+    },
+    {
+      "name": "observation",
+      "type": "numeric",
+      "description": "observed value for variable"
+    }
+  ],
+  "assets": {
+    "thumbnail": {
+      "href": "https://raw.githubusercontent.com/LTREB-reservoirs/vera4cast-challenge/main/challenge/images/carvens_full.jpg",
+      "type": "image/JPEG",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Carvins Cove Reservoir"
+    },
+    "Water": {
+      "href": "https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast-v2/targets/project_id=vera4cast/duration=P1D/water-targets.parquet",
+      "type": "application/x-parquet",
+      "title": "Water Target Access (parquet)",
+      "roles": [
+        "data"
+      ],
+      "description": "This R code will return the data in this file.\n\n### R\n\n```{r}\n# Use code below\n\nurl <- \"https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast-v2/targets/project_id=vera4cast/duration=P1D/water-targets.parquet\"\ndf <- arrow::read_parquet(url)\n```"
+    },
+    "Meteorology": {
+      "href": "https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast-v2/targets/project_id=vera4cast/duration=P1D/meteorology-targets.parquet",
+      "type": "application/x-parquet",
+      "title": "Meteorology Target Access (parquet)",
+      "roles": [
+        "data"
+      ],
+      "description": "This R code will return the data in this file.\n\n### R\n\n```{r}\n# Use code below\n\nurl <- \"https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast-v2/targets/project_id=vera4cast/duration=P1D/meteorology-targets.parquet\"\ndf <- arrow::read_parquet(url)\n```"
+    },
+    "Water_csv": {
+      "href": "https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast-v2/targets-csv/project_id=vera4cast/duration=P1D/water-targets.csv",
+      "type": "text/csv",
+      "title": "Water Target Access (CSV)",
+      "roles": [
+        "data"
+      ],
+      "description": "This R code will return the data in this file.\n\n### R\n\n```{r}\n# Use code below\n\nurl <- \"https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast-v2/targets-csv/project_id=vera4cast/duration=P1D/water-targets.csv\"\ndf <- readr::read_csv(url, show_col_types = FALSE)\n```"
+    },
+    "Meteorology_csv": {
+      "href": "https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast-v2/targets-csv/project_id=vera4cast/duration=P1D/meteorology-targets.csv",
+      "type": "text/csv",
+      "title": "Meteorology Target Access (CSV)",
+      "roles": [
+        "data"
+      ],
+      "description": "This R code will return the data in this file.\n\n### R\n\n```{r}\n# Use code below\n\nurl <- \"https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast-v2/targets-csv/project_id=vera4cast/duration=P1D/meteorology-targets.csv\"\ndf <- readr::read_csv(url, show_col_types = FALSE)\n```"
+    }
+  }
+}
