@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>How to forecast – VERA Forecasting Challenge</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-html-afe927e19676d0e50b1726048be49fb1.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="js/shell.js"></script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="hub-header"><div class="hub-header-inner">
+<a class="hub-brand" href="index.html">
+<svg width="28" height="28" viewbox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"></path></svg>
+<span>VERA Forecasting Challenge</span></a>
+<nav class="hub-nav" aria-label="Main">
+<a href="index.html">Overview</a>
+<a href="targets.html">Targets</a>
+<a href="leaderboard.html">Leaderboard</a>
+<a href="forecasts.html">Forecasts</a>
+<a href="data.html">Data</a>
+<a href="participate.html">Participate</a>
+<a href="learn-more.html">Learn more</a>
+</nav>
+<div class="hub-header-actions">
+<button class="hub-theme" id="hub-theme" type="button" aria-label="Switch theme"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path></svg></button>
+<a class="btn btn-primary" href="participate.html">Submit a forecast</a>
+</div></div></header>
+<div class="hub-banner" role="img" aria-label="" style="height:140px;background:url(img/banner.jpg) center/cover"></div>
+<main class="hub-main" id="main"><header id="title-block-header" class="quarto-title-block"><h1 class="title">How to forecast</h1></header>
+
+<header id="title-block-header">
+
+
+</header>
+
+
+<h2 data-number="1" id="overview-how-to-submit-a-forecast"><span class="header-section-number">1</span> Overview: How to submit a forecast</h2>
+<p>We provide an overview of the steps for submitting with the details below:</p>
+<ol type="1">
+<li>Explore the <a href="./targets.html#sec-targets">data</a> (e.g., targets) and build your forecast model.</li>
+<li>Register and describe your model in the challenge-model.yaml file in your public git repository (described below). You are not required to register if your forecast submission uses the word “example” in your model_id. Any forecasts with “example” in the model_id will not be used in forecast evaluation analyses. Use <code>vera4cast</code> as the challenge for which you are registering.</li>
+<li>Generate a forecast!</li>
+<li>Write the forecast output to a file that follows our standardized format (described below).</li>
+<li>Submit your forecast by committing the file to your public git repository (described below).</li>
+<li>Watch your forecast be evaluated as new data are collected.</li>
+</ol>
+<h2 data-number="2" id="generating-a-forecast"><span class="header-section-number">2</span> Generating a forecast</h2>
+<h3 data-number="2.1" id="all-forecasting-approaches-are-welcome"><span class="header-section-number">2.1</span> All forecasting approaches are welcome</h3>
+<p>We encourage you to use any modeling approach to predict the future conditions at any of the sites and variables.</p>
+<h3 data-number="2.2" id="must-include-uncertainty"><span class="header-section-number">2.2</span> Must include uncertainty</h3>
+<p>Forecasts require you to assess the confidence in your prediction of the future. You can represent your confidence (i.e., uncertainty in the forecast) using a distribution or numerically using an ensemble (or sample) of predictions.</p>
+<h3 data-number="2.3" id="any-model-driverscovariatesfeatures-are-welcome"><span class="header-section-number">2.3</span> Any model drivers/covariates/features are welcome</h3>
+<p>You can use any data as model inputs (including all target data available to date). You may want to use the updated target data to re-train a model or for use in data assimilation. As a genuine forecasting challenge, you will need forecasted drivers if your model uses drivers as inputs.</p>
+<p>If you want to use weather forecasts as model inputs, there are two sources:</p>
+<ul>
+<li><strong>NOAA GEFS from dynamical.org.</strong> The <a href="https://github.com/eco4cast/challenge-ci/tree/main/tools/python">challenge tools</a> read NOAA GEFS weather at the sites from <a href="https://dynamical.org">dynamical.org</a>: the weather the sites had and each ensemble member’s forecast (<code>challenge weather</code> in Python, <code>weather_history()</code> and <code>weather_forecast()</code> in R).</li>
+<li><strong>Open-Meteo.</strong> The R package <a href="https://github.com/FLARE-forecast/RopenMeteo">RopenMeteo</a> reads ensemble and seasonal weather forecasts through the <a href="https://open-meteo.com">open-meteo.com</a> API. The challenge organizers submit eight Open-Meteo models (<code>gfs_seamless</code>, <code>icon_seamless</code>, <code>gem_global</code>, <code>ecmwf_ifs04</code>, <code>bom_access_global_ensemble</code>, <code>ecmwf_aifs025</code>, <code>ukmo_global_ensemble_20km</code> and the seasonal <code>cfs</code>) as forecasts of the Meteorology variables at <code>fcre</code>, so their forecasts and scores are in the challenge’s data like any model’s.</li>
+</ul>
+<h3 data-number="2.4" id="forecasts-can-be-for-a-range-of-horizons"><span class="header-section-number">2.4</span> Forecasts can be for a range of horizons</h3>
+<p>How far ahead you can forecast depends on the variable: the longest horizon is between 35 and 274 days. See the <a href="./targets.html#sec-targets">variable tables</a> for the horizon associated with each variable.</p>
+<h3 data-number="2.5" id="forecasts-can-be-submitted-every-day"><span class="header-section-number">2.5</span> Forecasts can be submitted every day</h3>
+<p>Since forecasts can be submitted every day, automation is essential.</p>
+<!-- Default section on automating forecasts. Override with the challenge's own
+     _content/instructions-automation.qmd. -->
+<p>Any scheduler works; GitHub Actions is a common choice. The container image <code>ghcr.io/ltreb-reservoirs/vera4cast-challenge:latest</code> has the R packages the challenge itself uses.</p>
+<h2 data-number="3" id="you-can-forecast-at-any-of-the-sites"><span class="header-section-number">3</span> You can forecast at any of the sites</h2>
+<p>If you are just getting started, we recommend a set of <a href="./targets.html#sec-starting-sites">focal sites</a> for each of the 2 themes. You are also welcome to submit forecasts to all or a subset of the sites. More information about the sites can be found in the <a href="https://radiantearth.github.io/stac-browser/#/external/raw.githubusercontent.com/LTREB-reservoirs/vera4cast-challenge/catalog/sites/collection.json">site metadata</a>.</p>
+<h2 data-number="4" id="forecast-file-format"><span class="header-section-number">4</span> Forecast file format</h2>
+<p>The file is a CSV format with the following columns:</p>
+<ul>
+<li><p><code>project_id</code> (optional): a label for the challenge a row is for. Leave it out, or use <code>vera4cast</code>, for rows that belong in this challenge. Rows labelled for another challenge are not stored here.</p></li>
+<li><p><code>model_id</code>: the short name of the model defined as the model_id in your registration. The model_id should have no spaces. <code>model_id</code> should reflect a method to forecast one or a set of target variables and must be unique to the <code>vera4cast</code> challenge.</p></li>
+<li><p><code>datetime</code>: forecast timestamp. Format <code>%Y-%m-%d %H:%M:%S</code> with UTC as the time zone. Forecasts submitted with a <code>%Y-%m-%d</code> format will be converted to a full datetime assuming UTC mid-night.</p></li>
+<li><p><code>reference_datetime</code>: The start of the forecast; this should be 0 times steps in the future. A file may hold more than one reference datetime (for example to submit past forecasts), but for each model, reference datetime, variable and duration only the first forecast submitted is kept. Format is <code>%Y-%m-%d %H:%M:%S</code> with UTC as the time zone. Forecasts submitted with a <code>%Y-%m-%d</code> format will be converted to a full datetime assuming UTC mid-night.</p></li>
+<li><p><code>duration</code>: the time-step of the forecast, e.g.&nbsp;<code>P1D</code> for a daily forecast and <code>P1W</code> for a weekly forecast. This value should match the duration of the target variable you are forecasting. Formatted as <a href="https://en.wikipedia.org/wiki/ISO_8601#Durations">ISO 8601 duration</a></p></li>
+<li><p><code>site_id</code>: code for the site.</p></li>
+<li><p><code>family</code> name of the probability distribution that is described by the parameter values in the parameter column (see list below for accepted distribution). An ensemble forecast as a family of <code>ensemble</code>. See note below about family.</p></li>
+<li><p><code>parameter</code> the parameters for the distribution (see note below about the parameter column) or the number of the ensemble members. For example, the parameters for a normal distribution are called <code>mu</code> and <code>sigma</code>.</p></li>
+<li><p><code>variable</code>: standardized variable name. It must match the variable name in the target file.</p></li>
+<li><p><code>prediction</code>: forecasted value for the parameter in the parameter column</p></li>
+</ul>
+<h2 data-number="5" id="representing-uncertainty"><span class="header-section-number">5</span> Representing uncertainty</h2>
+<p>Uncertainty is represented through the family-parameter columns in the file that you submit.</p>
+<h4 data-number="5.0.1" id="parameteric-forecast"><span class="header-section-number">5.0.1</span> Parameteric forecast</h4>
+<p>For a parametric forecast with a normal distribution, the <code>family</code> column would have the word <code>normal</code> to designate a normal distribution, and the parameter column must have values of <code>mu</code> and <code>sigma</code> for each forecasted variable, site_id, depth, and time combination.</p>
+<p>Parameteric forecasts for binary variables should use <code>bernoulli</code> as the family and <code>prob</code> as the parameter.</p>
+<p>The following names and parameterization of the distribution are currently supported (family: parameters):</p>
+<ul>
+<li><code>lognormal</code>: <code>mu</code>, <code>sigma</code></li>
+<li><code>normal</code>: <code>mu</code>,<code>sigma</code></li>
+<li><code>bernoulli</code>: <code>prob</code></li>
+<li><code>beta</code>: <code>shape1</code>, <code>shape2</code></li>
+<li><code>uniform</code>: <code>min</code>, <code>max</code></li>
+<li><code>gamma</code>: <code>shape</code>, <code>rate</code></li>
+<li><code>logistic</code>: <code>location</code>, <code>scale</code></li>
+<li><code>exponential</code>: <code>rate</code></li>
+<li><code>poisson</code>: <code>lambda</code></li>
+</ul>
+<p>If you are submitting a forecast that is not in the supported list, we recommend using the ensemble format and sampling from your distribution to generate a set of ensemble members that represents your forecast distribution.</p>
+<h4 data-number="5.0.2" id="ensemble-or-sample-forecast"><span class="header-section-number">5.0.2</span> Ensemble (or sample) forecast</h4>
+<p>Ensemble (or sample) forecasts use the <code>family</code> value of <code>ensemble</code> and the <code>parameter</code> values are the ensemble index.</p>
+<p>When forecasts using the ensemble family are scored, we assume that the ensemble is a set of equally likely realizations sampled from a distribution comparable to that of the observations (i.e., no broad adjustments are required to make the ensemble more consistent with observations). This is referred to as a “perfect ensemble” by Bröcker and Smith (2007). Ensemble (or sample) forecasts are transformed to a probability distribution function (e.g., dressed) using the default methods in the <code>scoringRules</code> R package (empirical version of the quantile decomposition for the <code>crps</code>).</p>
+<!-- Default examples section. Override with the challenge's own
+     _content/instructions-examples.qmd, e.g. to show real example files. -->
+<h3 data-number="5.1" id="example-forecasts"><span class="header-section-number">5.1</span> Example forecasts</h3>
+<p>The baseline forecasts the challenge submits every day are complete examples of the format; find them in the <a href="https://radiantearth.github.io/stac-browser/#/external/raw.githubusercontent.com/LTREB-reservoirs/vera4cast-challenge/catalog/forecasts/collection.json">forecast catalog</a>.</p>
+<h2 data-number="6" id="submission-process"><span class="header-section-number">6</span> Submission process</h2>
+<h3 data-number="6.1" id="file-name"><span class="header-section-number">6.1</span> File name</h3>
+<p>Save your forecast as a CSV file (compressed files with the csv.gz extension are also accepted).</p>
+<p>A forecast committed to a git repository can have any file name: we identify it by the model_id and reference_datetime columns inside it, so one file can hold several variables and be used for several challenges.</p>
+<p><code>model_id</code> is the id for the model name that you specified in the model registration (model_id has no spaces in it).</p>
+<h3 data-number="6.2" id="submitting-a-forecast"><span class="header-section-number">6.2</span> Submitting a forecast</h3>
+<p>New forecast files can be added to your git repository at any time. The csv file can only contain one unique <code>model_id</code>. One file can hold several variables, and the same file can be used for several challenges: each keeps only the rows with its own variables, durations and sites.</p>
+<!-- Default submission instructions. They follow the config: the repository method
+     when submissions$repos$registry is set, the bucket unless
+     submissions$use_bucket is false. Override with the challenge's own
+     _content/instructions-submit.qmd, e.g. to describe a helper function. -->
+<p>Every model has a <strong>public</strong> repository, on GitHub, GitLab, Bitbucket, Codeberg or Hugging Face, that describes it. Nothing needs to be uploaded: we read new forecast files from the repository.</p>
+<ol type="1">
+<li>Add a file named <code>challenge-model.yaml</code> at the top of the repository that says which models it submits for this challenge, and describes them. The other keys answer the questions in the table <a href="#describing-your-model">below</a>; leave out any you do not want to answer (it is shown as Unknown):</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">challenge</span><span class="kw">:</span><span class="at"> vera4cast</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">models</span><span class="kw">:</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">model_id</span><span class="kw">:</span><span class="at"> my_model</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> forecasts/</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">long_name</span><span class="kw">:</span><span class="at"> My model</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">description</span><span class="kw">:</span><span class="at"> How my model works</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">model_type</span><span class="kw">:</span><span class="at"> process-based</span></span></code></pre></div>
+<ol start="2" type="1">
+<li>Commit each forecast to the <code>forecasts/</code> folder as a <code>.csv</code>, <code>.csv.gz</code> or <code>.parquet</code> file. <strong>The file name does not matter</strong>: we read the <code>model_id</code> and <code>reference_datetime</code> columns in the file, so one file can hold several variables, and the same file can go to every challenge that lists your model. Each challenge keeps only the rows that belong to it, those with its variables, durations and sites, and tells you how many it dropped.</li>
+<li><a href="https://github.com/LTREB-reservoirs/vera4cast-challenge/issues/new?template=register-forecast-repo.yml">Register your repository</a> by opening an issue, giving its address and saying where your forecasts go. A bot checks it and replies on the issue.</li>
+</ol>
+<h5 data-number="6.2.0.1" id="describing-your-model"><span class="header-section-number">6.2.0.1</span> Describing your model</h5>
+<p>Each model in <code>challenge-model.yaml</code> answers these questions. The answers become the page of the model on the dashboard and its catalog record. Write yes and no answers as <code>true</code> and <code>false</code>. Answer for the forecast you submit: each question about uncertainty asks whether the spread of that forecast includes the source.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Question</th>
+<th>Answers</th>
+<th>How to choose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>long_name</code></td>
+<td>Long name of the model</td>
+<td>text</td>
+<td>A name for the model.</td>
+</tr>
+<tr class="even">
+<td><code>description</code></td>
+<td>Describe your modeling approach in your own words.</td>
+<td>text</td>
+<td>How the model works, in your own words.</td>
+</tr>
+<tr class="odd">
+<td><code>code_url</code></td>
+<td>Web link to model code</td>
+<td>text</td>
+<td>A link to the model’s code.</td>
+</tr>
+<tr class="even">
+<td><code>contact_name</code></td>
+<td>Contact name</td>
+<td>text</td>
+<td>Your name. Listed only if <code>public_contact</code> is Yes.</td>
+</tr>
+<tr class="odd">
+<td><code>public_contact</code></td>
+<td>Can we publicly list your name and email as part of the model metadata?</td>
+<td><code>No</code><br><code>Yes</code></td>
+<td>May the challenge list your name? The owner of the repository is named by user name either way.</td>
+</tr>
+<tr class="even">
+<td><code>model_type</code></td>
+<td>Which category best matches your modeling approach?</td>
+<td><code>empirical</code><br><code>process-based</code><br><code>machine learning</code><br><code>multi-model ensemble</code></td>
+<td>The closest category: empirical (a statistical relationship fitted to data), process-based (equations for the mechanisms), machine learning (a trained algorithm), multi-model ensemble (combines models). Models are grouped by this text. Without it every uncertainty answer is recorded as Unknown.</td>
+</tr>
+<tr class="odd">
+<td><code>dynamic</code></td>
+<td>Is your forecast model dynamic? (i.e.&nbsp;is tomorrow’s forecast dependent on today’s forecast)?</td>
+<td><code>No</code><br><code>Yes</code></td>
+<td>Yes only if tomorrow’s forecast is built from today’s forecast (a model that steps its state forward). A regression on each day’s inputs is No.</td>
+</tr>
+<tr class="even">
+<td><code>ic_uncertainty</code></td>
+<td>Do your forecasts include uncertainty from initial conditions?</td>
+<td><code>No</code><br><code>Yes</code><br><code>Yes and estimated from data</code><br><code>Yes and not estimated from data</code></td>
+<td>Initial conditions. Yes if the forecast starts from a set of initial states rather than one value.</td>
+</tr>
+<tr class="odd">
+<td><code>has_parameters</code></td>
+<td>Does your model include parameters?</td>
+<td><code>No</code><br><code>Yes and at least one is estimated from data</code><br><code>Yes and none are estimated from data</code></td>
+<td>Parameters are the numbers in the model (coefficients, rates). Say whether any are estimated from data.</td>
+</tr>
+<tr class="even">
+<td><code>parameter_uncertainty</code></td>
+<td>Does your forecast include uncertainty from the model parameters?</td>
+<td><code>No</code><br><code>Yes</code></td>
+<td>Yes only if the forecast members use different parameter values (from a posterior or a bootstrap). One fitted set is No.</td>
+</tr>
+<tr class="odd">
+<td><code>assimilation</code></td>
+<td>Do you update your initial conditions or parameters between forecast submissions using newly available data (i.e., data assimilation)?</td>
+<td><code>No</code><br><code>initial conditions</code><br><code>parameters</code><br><code>both initial conditions and parameters</code></td>
+<td>Data assimilation updates estimates with each new observation (a filter, a Bayesian update). Refitting the model from scratch each day is No.</td>
+</tr>
+<tr class="even">
+<td><code>assimilation_method</code></td>
+<td>What method did you use if you updated your initial conditions or parameters using data assimilation?</td>
+<td>text</td>
+<td>The method, if you assimilate data.</td>
+</tr>
+<tr class="odd">
+<td><code>uses_drivers</code></td>
+<td>Does the forecast use drivers?</td>
+<td><code>No</code><br><code>Yes</code></td>
+<td>Drivers are inputs from outside the system, such as weather.</td>
+</tr>
+<tr class="even">
+<td><code>driver_uncertainty</code></td>
+<td>Does your forecast include uncertainty from drivers (i.e., ensemble weather forecasts)?</td>
+<td><code>No</code><br><code>Yes</code><br><code>Yes and estimated from data</code><br><code>Yes and not estimated from data</code></td>
+<td>Yes if an ensemble of driver values (the members of a weather ensemble) goes through the model. A single deterministic forecast is No.</td>
+</tr>
+<tr class="odd">
+<td><code>process_uncertainty</code></td>
+<td>Does your forecast include uncertainty from the model (process uncertainty)?</td>
+<td><code>No</code><br><code>Yes</code><br><code>Yes and estimated from data</code><br><code>Yes and not estimated from data</code></td>
+<td>Yes if the forecast adds model error (process noise, or draws from the residuals of the fit); “estimated from data” when its size comes from observed residuals.</td>
+</tr>
+<tr class="even">
+<td><code>obs_uncertainty</code></td>
+<td>Does your forecast include uncertainty from measurement noise?</td>
+<td><code>No</code><br><code>Yes</code><br><code>Yes and estimated from data</code><br><code>Yes and not estimated from data</code></td>
+<td>Yes if measurement noise is included, so intervals cover noisy observations, not only the true state.</td>
+</tr>
+<tr class="odd">
+<td><code>structural_uncertainty</code></td>
+<td>Does your forecast include uncertainty from using different models?</td>
+<td><code>No</code><br><code>Yes</code><br><code>Yes and estimated from data</code><br><code>Yes and not estimated from data</code></td>
+<td>Yes if several different model structures are mixed (an ensemble of models). One model is No.</td>
+</tr>
+<tr class="even">
+<td><code>random_effects_uncertainty</code></td>
+<td>Does your forecast include uncertainty from parameter random effects?</td>
+<td><code>No</code><br><code>Yes</code><br><code>Yes and estimated from data</code><br><code>Yes and not estimated from data</code></td>
+<td>Yes if random effects (site, group or year deviations) are sampled.</td>
+</tr>
+</tbody>
+</table>
+<p>A forecast needs the columns <code>model_id</code>, <code>reference_datetime</code>, <code>datetime</code>, <code>site_id</code>, <code>variable</code>, <code>duration</code>, <code>family</code>, <code>parameter</code> and <code>prediction</code>. An optional <code>project_id</code> column labels the challenge a row is for; leave it out for rows meant for every challenge that lists your model. If a forecast for the same model, reference date, variable and duration is already stored, the first one is kept and the repeated rows are dropped. A file is read again when its contents change, and only the forecasts not stored yet are kept. We check each new file and publish the result, including the reason when a file is rejected, at <code>https://amnh1.osn.mghpcc.org/bio230121-bucket01/vera4cast-v2/forecasts/submission_results/&lt;model_id&gt;.csv</code>.</p>
+<p>See a complete, working example at <a href="https://github.com/rqthomas/challenge-template-example-submission">rqthomas/challenge-template-example-submission</a>.</p>
+<h4 data-number="6.2.1" id="positions"><span class="header-section-number">6.2.1</span> Positions</h4>
+<p>Each forecast row also says where it is, with these columns:</p>
+<ul>
+<li><code>z</code>: Vertical position in metres, measured as z_ref says; empty for a variable with no position</li>
+<li><code>z_ref</code>: What z is measured from: depth_m (down from the surface) or height_m (up from the bottom); empty when z is empty</li>
+</ul>
+<p>Give each pair together, or leave both empty for a variable with no position. A row is scored only where a target has the same position (numbers are rounded to 3 decimals for <code>z</code>).</p>
+<p>A file with any of these columns is refused:</p>
+<ul>
+<li><code>depth_m</code>: depth_m is the v1 column. VERA v2 uses z and z_ref: set z = depth_m and z_ref = ‘depth_m’, and leave both empty for variables with no position.</li>
+</ul>
+<h3 data-number="6.3" id="when-is-my-forecast-shown"><span class="header-section-number">6.3</span> When is my forecast shown?</h3>
+<p>The “latest forecast” on the Overview and the forecast explorer is the newest forecast whose reference date is at least 2 days old, so that most teams have submitted. A forecast for reference date D is therefore shown at the dashboard update on day D+2. Commit (or upload) it by the <strong>end of day D+1 (UTC)</strong>. The challenge updates once a day, but GitHub starts scheduled runs at varying times, sometimes hours late, so the deadline is a date, not a time of day. A forecast that misses it is still read and scored; it just is not the one shown on those views.</p>
+<h2 data-number="7" id="post-submission"><span class="header-section-number">7</span> Post-submission</h2>
+<h3 data-number="7.1" id="processing"><span class="header-section-number">7.1</span> Processing</h3>
+<p>After submission, our servers will process each new file by converting it to a <a href="https://radiantearth.github.io/stac-browser/#/external/raw.githubusercontent.com/LTREB-reservoirs/vera4cast-challenge/catalog/forecasts/collection.json">parquet format</a> on our public s3 storage. A <code>pub_datetime</code> column will be added that denotes when a forecast was submitted: the time it was processed. (A challenge can choose to use a git repository forecast’s commit time instead.) <a href="https://radiantearth.github.io/stac-browser/#/external/raw.githubusercontent.com/LTREB-reservoirs/vera4cast-challenge/catalog/summaries/collection.json">Summaries</a> are generated of the forecasts provide descriptive statistics of the forecast.</p>
+<h3 data-number="7.2" id="evaluation"><span class="header-section-number">7.2</span> Evaluation</h3>
+<p>All forecasts are scored daily using new data until the full horizon of the forecast has been scored. Forecasts are scored using the <code>crps</code> function in the <a href="https://cran.r-project.org/web/packages/scoringRules/index.html"><code>scoringRules</code></a> R package. More information about the scoring metric can be found <a href="https://ltreb-reservoirs.github.io/vera4cast-challenge/">here</a>.</p>
+<h3 data-number="7.3" id="comparison"><span class="header-section-number">7.3</span> Comparison</h3>
+<p>Forecast performance can be compared to the performance of baseline models. We are automatically submitting the following baseline models:</p>
+<ul>
+<li><code>climatology</code>: the normal distribution (mean and standard deviation) of that day-of-year in the historical observations (Water, Meteorology)</li>
+<li><code>persistenceRW</code>: a random walk model that assumes no change in the mean behavior, initialized using the most recent observation (Water, Meteorology)</li>
+<li><code>mean</code>: the historical mean of the data (Water, Meteorology)</li>
+</ul>
+<p>Our <a href="./leaderboard.html">leaderboard</a> and <a href="./forecasts.html">forecast explorer</a> page includes evaluations of all submitted models.</p>
+<h3 data-number="7.4" id="catalog"><span class="header-section-number">7.4</span> Catalog</h3>
+<p>Our <a href="./data.html">data</a> page provides information and code for accessing the forecasts and scores.</p>
+<h2 data-number="8" id="questions"><span class="header-section-number">8</span> Questions?</h2>
+<p>Thanks for reading this document!</p>
+<p>If you still have questions about how to submit your forecast to the Virginia Ecoforecast Reservoir Analysis, we encourage you to email rqthomas@vt.edu.</p>
+
+
+</main>
+<footer class="hub-footer"><div class="hub-footer-inner">
+<span>CC BY 4.0 · Contact: rqthomas@vt.edu</span>
+<span><a href="https://github.com/LTREB-reservoirs/vera4cast-challenge">Source on GitHub</a> · <span id="hub-updated"></span></span>
+</div></footer>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+    tabsets.forEach(function(tabset) {
+      const tabby = new Tabby('#' + tabset.id);
+    });
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ltreb-reservoirs\.github\.io\/vera4cast-challenge\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+
+
+
+
+</body></html>

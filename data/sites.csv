@@ -1,0 +1,4 @@
+site_id,site_name,latitude,longitude,Water,Meteorology
+fcre,Falling Creek Reservoir,37.303153,-79.837217,TRUE,TRUE
+bvre,Beaverdam Reservoir,37.312909,-79.815936,TRUE,FALSE
+tubr,Tunnel Branch,37.307817,-79.835685,TRUE,FALSE

@@ -1,0 +1,1 @@
+{"schema":1,"name":"repo_github.com_LTREB-reservoirs_vera4cast-models-v2","rows":[{"file":"challenge-model.yaml","status":"registration_invalid","reason":"could not read the repository: the repository could not be cloned anonymously (private, missing or\nunreachable)","first_seen":"2026-12-02T14:33:02Z","source":"github.com/LTREB-reservoirs/vera4cast-models-v2"}]}

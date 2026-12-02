@@ -1,0 +1,1 @@
+{"schema":1,"name":"mean","rows":[{"file":"water-2026-12-02-mean.csv.gz","status":"processed","reason":"1811200 rows","first_seen":"2026-12-02T01:24:03Z","source":"baseline"},{"file":"meteorology-2026-12-02-mean.csv.gz","status":"processed","reason":"35000 rows","first_seen":"2026-12-02T01:22:09Z","source":"baseline"}]}

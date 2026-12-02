@@ -1,0 +1,1 @@
+{"schema":1,"name":"persistenceRW","rows":[{"file":"water-2026-12-02-persistenceRW.csv.gz","status":"processed","reason":"1834000 rows","first_seen":"2026-12-02T01:23:09Z","source":"baseline"},{"file":"meteorology-2026-12-02-persistenceRW.csv.gz","status":"processed","reason":"35000 rows","first_seen":"2026-12-02T01:21:35Z","source":"baseline"}]}
