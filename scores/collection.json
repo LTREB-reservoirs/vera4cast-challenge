@@ -9,6 +9,12 @@
   "type": "Collection",
   "links": [
     {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Meteorology/collection.json",
+      "title": "Meteorology"
+    },
+    {
       "rel": "parent",
       "type": "application/json",
       "href": "../catalog.json"
@@ -44,18 +50,125 @@
   "extent": {
     "spatial": {
       "bbox": [
-        [-79.8372, 37.3032, -79.8159, 37.3129]
+        [-79.8372, 37.3032, -79.8372, 37.3032]
       ]
     },
     "temporal": {
       "interval": [
         [
-          null,
-          null
+          "2026-12-03T00:00:00Z",
+          "2026-12-03T00:00:00Z"
         ]
       ]
     }
   },
+  "table:columns": [
+    {
+      "name": "reference_datetime",
+      "type": "timestamp[us]",
+      "description": "datetime that the forecast was initiated (horizon = 0)"
+    },
+    {
+      "name": "site_id",
+      "type": "string",
+      "description": "For forecasts that are not on a spatial grid, use of a site dimension that maps to a more detailed geometry (points, polygons, etc.) is allowable. In general this would be documented in the external metadata (e.g., a look-up table that provides lon and lat)"
+    },
+    {
+      "name": "datetime",
+      "type": "timestamp[us]",
+      "description": "datetime of the forecasted value (ISO 8601)"
+    },
+    {
+      "name": "family",
+      "type": "string",
+      "description": "For ensembles: “ensemble.” Default value if unspecified for probability distributions: Name of the statistical distribution associated with the reported statistics. The “sample” distribution is synonymous with “ensemble.” For summary statistics: “summary.”"
+    },
+    {
+      "name": "pub_datetime",
+      "type": "timestamp[us]",
+      "description": "datetime that forecast was submitted"
+    },
+    {
+      "name": "z",
+      "type": "double",
+      "description": "Vertical position in metres, measured as z_ref says; empty for a variable with no position"
+    },
+    {
+      "name": "z_ref",
+      "type": "string",
+      "description": "What z is measured from: depth_m (down from the surface) or height_m (up from the bottom); empty when z is empty"
+    },
+    {
+      "name": "observation",
+      "type": "double",
+      "description": "observed value for variable"
+    },
+    {
+      "name": "crps",
+      "type": "double",
+      "description": "crps forecast score"
+    },
+    {
+      "name": "logs",
+      "type": "double",
+      "description": "logs forecast score"
+    },
+    {
+      "name": "mean",
+      "type": "double",
+      "description": "mean forecast prediction"
+    },
+    {
+      "name": "median",
+      "type": "double",
+      "description": "median forecast prediction"
+    },
+    {
+      "name": "sd",
+      "type": "double",
+      "description": "standard deviation of the forecast"
+    },
+    {
+      "name": "quantile97.5",
+      "type": "double",
+      "description": "upper 97.5 percentile value of forecast"
+    },
+    {
+      "name": "quantile02.5",
+      "type": "double",
+      "description": "lower 2.5 percentile value of forecast"
+    },
+    {
+      "name": "quantile90",
+      "type": "double",
+      "description": "upper 90 percentile value of forecast"
+    },
+    {
+      "name": "quantile10",
+      "type": "double",
+      "description": "lower 10 percentile value of forecast"
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "description": "unique identifier for the forecast project"
+    },
+    {
+      "name": "duration",
+      "type": "string",
+      "description": "temporal duration of forecast (hourly = PT1H, daily = P1D, etc.); follows ISO 8601 duration convention"
+    },
+    {
+      "name": "variable",
+      "type": "string",
+      "description": "name of forecasted variable"
+    },
+    {
+      "name": "model_id",
+      "type": "string",
+      "description": "unique model identifier"
+    }
+  ],
   "assets": {
     "data": {
       "href": "s3://anonymous@bio230121-bucket01/vera4cast-v2/scores/bundled-parquet/project_id=vera4cast?endpoint_override=amnh1.osn.mghpcc.org",

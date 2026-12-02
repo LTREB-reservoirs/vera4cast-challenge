@@ -11,7 +11,37 @@
     {
       "rel": "item",
       "type": "application/json",
+      "href": "./models/arima_no_covariate.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/chronos2.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
       "href": "./models/climatology.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/EDM.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/ETS.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/example_air2water.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/fableNNETAR.json"
     },
     {
       "rel": "item",
@@ -21,7 +51,22 @@
     {
       "rel": "item",
       "type": "application/json",
+      "href": "./models/monthly_mean.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/persistence_constantSD.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
       "href": "./models/persistenceRW.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/vera_prophet.json"
     },
     {
       "rel": "parent",
@@ -73,14 +118,14 @@
   },
   "table:columns": [
     {
-      "name": "datetime",
-      "type": "timestamp[us]",
-      "description": "datetime of the forecasted value (ISO 8601)"
-    },
-    {
       "name": "reference_datetime",
       "type": "timestamp[us]",
       "description": "datetime that the forecast was initiated (horizon = 0)"
+    },
+    {
+      "name": "datetime",
+      "type": "timestamp[us]",
+      "description": "datetime of the forecasted value (ISO 8601)"
     },
     {
       "name": "site_id",
