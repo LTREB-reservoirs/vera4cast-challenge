@@ -868,6 +868,17 @@ dashboard:
   n_plot_sites: 2
   horizons: [1, 7]
   settle_days: 2
+  # The menus list these first (under "Featured"); the first opens the pages. The other ~100
+  # variables are a menu by theme away (more than menu_max_variables switches to two steps).
+  default_variable: Temp_C_mean_shallowest
+  priority_variables:
+    - Temp_C_mean_shallowest
+    - Temp_C_mean_deepest
+    - DO_mgL_mean_shallowest
+    - DO_mgL_mean_deepest
+    - Chla_ugL_mean_shallowest
+    - WaterLevel_m_mean
+    - AirTemp_C_mean
   example_submission_repo: rqthomas/challenge-template-example-submission
   extra_pages:
     - {href: learn-more.qmd, title: "Learn more"}
