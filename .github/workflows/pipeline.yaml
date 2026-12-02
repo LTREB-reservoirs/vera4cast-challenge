@@ -30,8 +30,8 @@ name: pipeline
 
 on:
   # Staging: no schedule until VERA v2 goes live (plan Phase 7); run it by hand.
-  # schedule:
-  #   - cron: '17 3 * * *'
+  schedule:
+     - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
