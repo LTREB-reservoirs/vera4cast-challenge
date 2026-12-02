@@ -1,0 +1,1 @@
+{"schema":1,"name":"normal","rows":[{"file":"monthly_mean-2026-12-02-normal.parquet","status":"invalid","reason":"the model_id in the file (monthly_mean) is not the one in the file name (normal)","warnings":"model_id normal is not registered: add a repository with a challenge-model.yaml to the challenge's registry","first_seen":"2026-12-02T17:33:59Z","source":"bucket"}]}
