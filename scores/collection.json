@@ -11,6 +11,12 @@
     {
       "rel": "child",
       "type": "application/json",
+      "href": "Physical/collection.json",
+      "title": "Physical"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
       "href": "Meteorology/collection.json",
       "title": "Meteorology"
     },
@@ -50,7 +56,7 @@
   "extent": {
     "spatial": {
       "bbox": [
-        [-79.8372, 37.3032, -79.8372, 37.3032]
+        [-79.8372, 37.3032, -79.8159, 37.3129]
       ]
     },
     "temporal": {
