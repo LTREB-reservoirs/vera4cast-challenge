@@ -69,10 +69,8 @@ ghg_data <- target_generation_ghg_daily(
   edi_data_file = edi("551/10/ee8e65a2a380c9fb63bbf7f4a542c895"),
   waterlevel_file = water_level_df)
 
-with_position <- bind_rows(exo_daily, fcr_thermistor, bvr_thermistor, fluoro_daily,
-                           chem_data, metals_data, ghg_data, silica_data) |>
-  mutate(datetime = lubridate::as_datetime(datetime)) |>
-  select(site_id, datetime, z, z_ref, variable, observation)
+with_position <- bind_targets(exo_daily, fcr_thermistor, bvr_thermistor, fluoro_daily,
+                              chem_data, metals_data, ghg_data, silica_data)
 
 # Variables with no position ------------------------------------------------------
 message("Secchi")
@@ -91,15 +89,14 @@ mom_daily <- targets_generation_daily_MOM(
   current_file = "https://raw.githubusercontent.com/CareyLabVT/Reservoirs/master/Data/DataNotYetUploadedToEDI/Raw_CTD/ctd_L1.csv",
   historic_file = edi("200/16/d8de9befde67007072850897d5dd2e06"))
 message("Thermocline depth")
-thermocline_depth <- bind_rows(generate_thermocline_depth(current_file = fcr_latest, historic_file = fcr_edi),
+thermocline_depth <- bind_targets(generate_thermocline_depth(current_file = fcr_latest, historic_file = fcr_edi),
                                generate_thermocline_depth(current_file = bvr_latest, historic_file = bvr_edi))
 message("Schmidt stability")
 schmidt_stability <- generate_schmidt.stability(current_file = fcr_latest, historic_file = fcr_edi)
 
-no_position <- bind_rows(secchi_daily, eddy_flux, mom_daily, thermocline_depth, schmidt_stability,
-                         water_level_df) |>
-  mutate(datetime = lubridate::as_datetime(datetime), z = NA_real_) |>
-  select(site_id, datetime, z, z_ref, variable, observation)
+no_position <- bind_targets(secchi_daily, eddy_flux, mom_daily, thermocline_depth, schmidt_stability,
+                            water_level_df) |>
+  mutate(z = NA_real_)
 
 # Inflow (tubr) -------------------------------------------------------------------
 message("Inflow")
@@ -110,7 +107,7 @@ inflow_daily <- target_generation_inflows(
   historic_silica = edi("542/1/791ec9ca0f1cb9361fa6a03fae8dfc95"),
   historic_ghg = edi("551/10/ee8e65a2a380c9fb63bbf7f4a542c895"),
   current_ghg = "https://raw.githubusercontent.com/CareyLabVT/Reservoirs/master/Data/DataNotYetUploadedToEDI/Raw_GHG/L1_manual_GHG.csv") |>
-  select(site_id, datetime, z, z_ref, variable, observation)
+  bind_targets()
 
 # Daily targets ---------------------------------------------------------------------
 targets <- bind_rows(with_position,
@@ -132,10 +129,8 @@ targets |>
 
 # Hourly profiles: supporting data, not forecast or scored --------------------------
 message("Hourly thermistors")
-hourly <- bind_rows(target_generation_ThermistorTemp_C_hourly_v2(current_file = fcr_latest, historic_file = fcr_edi),
-                    target_generation_ThermistorTemp_C_hourly_v2(current_file = bvr_latest, historic_file = bvr_edi)) |>
-  mutate(datetime = lubridate::as_datetime(datetime)) |>
-  select(site_id, datetime, z, z_ref, variable, observation)
+hourly <- bind_targets(target_generation_ThermistorTemp_C_hourly_v2(current_file = fcr_latest, historic_file = fcr_edi),
+                       target_generation_ThermistorTemp_C_hourly_v2(current_file = bvr_latest, historic_file = bvr_edi))
 
 bind_rows(hourly, derived_extremes(hourly, water_level, hourly = TRUE)) |>
   average_duplicates() |>

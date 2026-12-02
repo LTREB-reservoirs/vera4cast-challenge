@@ -91,3 +91,18 @@ average_duplicates <- function(df, daily = FALSE) {
       .by = c(site_id, datetime, variable, z, z_ref)) |>
     dplyr::mutate(observation = ifelse(is.nan(observation) | is.infinite(observation), NA, observation))
 }
+
+# Bind the tables VERA's functions return, which type their columns differently (datetime as a
+# date, a time or text; z as text or missing): each is converted to the standard columns first.
+bind_targets <- function(...) {
+  standard <- function(df) {
+    if (!"z" %in% names(df)) df$z <- NA_real_
+    if (!"z_ref" %in% names(df)) df$z_ref <- NA_character_
+    df |>
+      dplyr::transmute(site_id = as.character(site_id),
+                       datetime = lubridate::as_datetime(datetime),
+                       z = as.numeric(z), z_ref = as.character(z_ref),
+                       variable = as.character(variable), observation = as.numeric(observation))
+  }
+  dplyr::bind_rows(lapply(list(...), standard))
+}
