@@ -43,13 +43,13 @@ baseline file under the engine's 5 million row limit).
 `group_vars` is generated, then edited in the config:
 
 ```sh
-Rscript challenge/setup/generate_group_vars.R                                # from the v1 list (draft)
-Rscript challenge/setup/generate_group_vars.R path/to/inventory_insitu.csv   # from the v2 inventory
+Rscript challenge/setup/generate_group_vars.R challenge/setup/inventory_insitu_v2.csv
 ```
 
-The draft lists v1's variables and a `_shallowest`/`_deepest` candidate for every variable with
-positions. Run it again with the inventory of a real v2 in-situ run, so the derived variables
-are the ones the targets have. Rerunning overwrites hand edits between the markers.
+`inventory_insitu_v2.csv` lists the variables of the v2 Water targets from the targets dry run of
+2026-12-02 (90 daily variables, and `DRSI_mgL_sample_shallowest`). With no argument the script
+falls back to the v1 variables plus a `_shallowest`/`_deepest` candidate for every variable with
+positions. Rerunning overwrites hand edits between the markers.
 
 ## Setting up
 

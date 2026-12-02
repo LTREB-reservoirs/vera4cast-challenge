@@ -124,43 +124,8 @@ target_groups:
       - {model_id: persistenceRW, method: persistence_rw, schedule: daily, args: {n_members: 100}}
       - {model_id: mean, method: mean, schedule: daily, args: {n_members: 100}}
     # BEGIN GENERATED group_vars: Water (challenge/setup/generate_group_vars.R)
-    # From the v1 targets plus candidate _shallowest/_deepest variables (no inventory yet) and the variable sheet; 722 lines.
+    # From the Phase 0 inventory inventory_insitu_v2.csv and the variable sheet; 638 lines.
     group_vars:
-      Temp_C_mean:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Water_temperature"
-        description: "daily mean water temperature in degrees C, focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and thermistor"
-        theme: "physical"
-        latency: "~ 1 day"
-      SpCond_uScm_mean:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Specific_conductance"
-        description: "daily mean specific conductance in microsiemens per centimeter from EXO"
-        theme: "physical"
-        latency: "~ 1 day"
-      Chla_ugL_mean:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Chlorophyll_a"
-        description: "daily mean chlorophyll a in micrograms per liter from Exo; focal depths bvre = 1.5 m, fcre = 1.6 m"
-        theme: "biological"
-        latency: "~ 1 day"
-      fDOM_QSU_mean:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "fluorescent_dissolved_organic_matter"
-        description: "daily mean fluorescent dissolved organic matter (quinine sulfate units) from EXO; focal depths bvre = 1.5 m, fcre = 1.6 m"
-        theme: "chemical"
-        latency: "~ 1 day"
-      Turbidity_FNU_mean:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Turbidity"
-        description: "daily mean turbidity in Formazin Nephelometric Units from EXO"
-        theme: "physical"
-        latency: "~ 1 day"
       Bloom_binary_mean:
         duration: "P1D"
         max_horizon: 35
@@ -168,46 +133,18 @@ target_groups:
         description: "binary indicator of bloom occurrence (Chla_ugL_mean > 20 ugL)"
         theme: "biological"
         latency: "~ 1 day"
-      DO_mgL_mean:
+      Bloom_binary_mean_shallowest:
         duration: "P1D"
         max_horizon: 35
-        long_name: "oxygen_concentration"
-        description: "daily mean oxygen in milligrams per liter from EXO; focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and RDO"
-        theme: "chemical"
+        long_name: "Bloom_binary_shallowest"
+        description: "binary indicator of bloom occurrence (Chla_ugL_mean > 20 ugL). The sample within 2 m of the surface (z empty)"
+        theme: "biological"
         latency: "~ 1 day"
-      DOsat_percent_mean:
+      BluegreensCM_ugL_sample:
         duration: "P1D"
         max_horizon: 35
-        long_name: "oxygen_sat"
-        description: "daily mean oxygen percent saturation from EXO"
-        theme: "chemical"
-        latency: "~ 1 day"
-      RDOTemp_C_6:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Water_temperature_at_the_6_m_RDO_sensor"
-        description: "Daily mean water temperature from the dissolved oxygen sensor at 6 m in Beaverdam Reservoir (C)"
-        theme: "physical"
-        latency: "~ 1 day"
-      RDOTemp_C_8:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Water_temperature_at_the_8_m_RDO_sensor"
-        description: "Daily mean water temperature from the dissolved oxygen sensor at 8 m in Beaverdam Reservoir (C)"
-        theme: "physical"
-        latency: "~ 1 day"
-      RDOTemp_C_13:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Water_temperature_at_the_13_m_RDO_sensor"
-        description: "Daily mean water temperature from the dissolved oxygen sensor at 13 m in Beaverdam Reservoir (C)"
-        theme: "physical"
-        latency: "~ 1 day"
-      GreenAlgae_ugL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Green_algae_biomass_at_depth_of_EXO_sonde"
-        description: "the total biomass of green algae in micrograms per liter at 1.6 m"
+        long_name: "Cyanobacteria_biomass_at_the_depth_of_maximum_biomass"
+        description: "the total biomass of bluegreen algae in micrograms per liter at the deep chlorophyll maximum"
         theme: "biological"
         latency: "irregular (manual samples, weekly to monthly)"
       Bluegreens_ugL_sample:
@@ -217,39 +154,11 @@ target_groups:
         description: "the total biomass of cyanobacteria in micrograms per liter at 1.6 m"
         theme: "biological"
         latency: "irregular (manual samples, weekly to monthly)"
-      BrownAlgae_ugL_sample:
+      Bluegreens_ugL_sample_shallowest:
         duration: "P1D"
         max_horizon: 35
-        long_name: "Brown_algae_biomass_at_depth_of_EXO_sonde"
-        description: "the total biomass of brown algae in micrograms per liter at 1.6 m"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      MixedAlgae_ugL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Cryptophyte_biomass_at_depth_of_EXO_sonde"
-        description: "the total biomass of cryptophytes in micrograms per liter at 1.6 m"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TotalConc_ugL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_phytoplankton_biomass_at_the_EXO_depth"
-        description: "Total phytoplankton biomass (FluoroProbe) at the depth of the EXO sonde (ug/L)"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      GreenAlgaeCM_ugL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Green_algae_biomass_at_the_depth_of_maximum_biomass"
-        description: "the total biomass of green algae in micrograms per liter at the deep chlorophyll maximum"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      BluegreensCM_ugL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Cyanobacteria_biomass_at_the_depth_of_maximum_biomass"
-        description: "the total biomass of bluegreen algae in micrograms per liter at the deep chlorophyll maximum"
+        long_name: "Cyanobacteria_biomass_at_depth_of_EXO_sonde_shallowest"
+        description: "the total biomass of cyanobacteria in micrograms per liter at 1.6 m. The sample within 2 m of the surface (z empty)"
         theme: "biological"
         latency: "irregular (manual samples, weekly to monthly)"
       BrownAlgaeCM_ugL_sample:
@@ -259,263 +168,11 @@ target_groups:
         description: "the total biomass of brown algae in micrograms per liter at the deep chlorophyll maximum"
         theme: "biological"
         latency: "irregular (manual samples, weekly to monthly)"
-      MixedAlgaeCM_ugL_sample:
+      BrownAlgae_ugL_sample:
         duration: "P1D"
         max_horizon: 35
-        long_name: "Cryptophyte_biomass_at_the_chlorophyll_maximum"
-        description: "Cryptophyte biomass (FluoroProbe) at the depth of the chlorophyll maximum (ug/L)"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TotalConcCM_ugL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_phytoplankton_biomass_at_the_chlorophyll_maximum"
-        description: "Total phytoplankton biomass (FluoroProbe) at the depth of the chlorophyll maximum (ug/L)"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      ChlorophyllMaximum_depth_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Depth_of_the_maximum_chlorophyll_concentration"
-        description: "the depth of the maximum chlorophyll concentration"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DeepChlorophyllMaximum_binary_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Presence_of_deep_chlorophyll_a_maximum"
-        description: "the presence or absence of a deep chlorophyll maximum, defined as ((1) a peak was present, with a biomass maximum at least 0.5 μg L−1 greater and 1.5× the magnitude of mean photic zone biomass (following Leach et al. 2018); and (2) the peak was deep, with a depth of maximum biomass below the top 10% of the water column); definition taken from Lofton et al. 2020"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      Secchi_m_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Secchi"
-        description: "Secchi depth in meters"
-        theme: "physical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      MOM_binary_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Presence_of_metalimnetic_oxygen_minimum"
-        description: "presence or absence of metalimnetic oxygen minimum"
-        theme: "physical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      ThermoclineDepth_m_mean:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Thermocline_depth"
-        description: "daily mean thermocline depth meters"
-        theme: "physical"
-        latency: "~ 1 day"
-      SchmidtStability_Jm2_mean:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Schmidt_Stability"
-        description: "daily mean schimdt stability joules per square meter"
-        theme: "physical"
-        latency: "~ 1 day"
-      CO2flux_umolm2s_mean:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Surface_CO2_flux"
-        description: "mean daily flux of carbon dioxide from reservoir surface umol per meter squared per second"
-        theme: "chemical"
-        latency: "~ 1 day"
-      CH4flux_umolm2s_mean:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Surface_methane_flux"
-        description: "mean daily flux of methane from reservoir surface umol per meter squared per second"
-        theme: "chemical"
-        latency: "~ 1 day"
-      TN_ugL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_nitrogen_concentration"
-        description: "daily sampled total nitrogen concentration mg/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TP_ugL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_phosphorus_concentration"
-        description: "daily sampled total phosphorus concentration in mg/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      NH4_ugL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "ammonium_concentration"
-        description: "daily sampled ammonium concentration in ug/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      NO3NO2_ugL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Nitrate_concentration"
-        description: "daily sampled nitrate concentration in ug/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      SRP_ugL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_soluble_reactive_phosphorus_concentration"
-        description: "daily sampled soluble reactive phosphorus concentration ug/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DOC_mgL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "dissolved_organic_carbon_concentration"
-        description: "daily sampled dissolved organic carbon concentration in mg/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DIC_mgL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_organic_carbon_concentration"
-        description: "daily sample dissolved organic carbon concentration in mg/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DC_mgL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_carbon_concentration"
-        description: "daily sample dissolved carbon concentration in mg/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DN_mgL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_nitrogen_concentration"
-        description: "daily sample dissolved nitrogen concentration in mg/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TFe_mgL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_iron_concentration"
-        description: "daily sampled total iron concentration in mg/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      SFe_mgL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "soluble_iron_concentration"
-        description: "daily sampled soluble iron concentration in mg/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TMn_mgL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_manganese_concentration"
-        description: "daily sampled total manganese concentration in mg/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      SMn_mgL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Soluble_manganese_concentration"
-        description: "daily sampled soluble manganese concentration in mg/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      CH4_umolL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_methane"
-        description: "daily sampled dissolved methane in umol/L, taken at the surface"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      CO2_umolL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_carbon_dioxide"
-        description: "daily sampled dissolved carbon dioxide in umol/L, taken at the surface"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DRSI_mgL_sample:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_silica_concentration"
-        description: "daily sampled silica concentration in mg/L"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      WaterLevel_m_mean:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Water_level"
-        description: "Daily mean water level: depth of the water column at the deepest point (m)"
-        theme: "physical"
-        latency: "~ 1 day"
-      Temp_C_mean_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Water_temperature_shallowest"
-        description: "daily mean water temperature in degrees C, focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and thermistor. The sample within 2 m of the surface (z empty)"
-        theme: "physical"
-        latency: "~ 1 day"
-      SpCond_uScm_mean_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Specific_conductance_shallowest"
-        description: "daily mean specific conductance in microsiemens per centimeter from EXO. The sample within 2 m of the surface (z empty)"
-        theme: "physical"
-        latency: "~ 1 day"
-      Chla_ugL_mean_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Chlorophyll_a_shallowest"
-        description: "daily mean chlorophyll a in micrograms per liter from Exo; focal depths bvre = 1.5 m, fcre = 1.6 m. The sample within 2 m of the surface (z empty)"
-        theme: "biological"
-        latency: "~ 1 day"
-      fDOM_QSU_mean_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "fluorescent_dissolved_organic_matter_shallowest"
-        description: "daily mean fluorescent dissolved organic matter (quinine sulfate units) from EXO; focal depths bvre = 1.5 m, fcre = 1.6 m. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "~ 1 day"
-      Turbidity_FNU_mean_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Turbidity_shallowest"
-        description: "daily mean turbidity in Formazin Nephelometric Units from EXO. The sample within 2 m of the surface (z empty)"
-        theme: "physical"
-        latency: "~ 1 day"
-      Bloom_binary_mean_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Bloom_binary_shallowest"
-        description: "binary indicator of bloom occurrence (Chla_ugL_mean > 20 ugL). The sample within 2 m of the surface (z empty)"
-        theme: "biological"
-        latency: "~ 1 day"
-      DO_mgL_mean_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "oxygen_concentration_shallowest"
-        description: "daily mean oxygen in milligrams per liter from EXO; focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and RDO. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "~ 1 day"
-      DOsat_percent_mean_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "oxygen_sat_shallowest"
-        description: "daily mean oxygen percent saturation from EXO. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "~ 1 day"
-      GreenAlgae_ugL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Green_algae_biomass_at_depth_of_EXO_sonde_shallowest"
-        description: "the total biomass of green algae in micrograms per liter at 1.6 m. The sample within 2 m of the surface (z empty)"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      Bluegreens_ugL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Cyanobacteria_biomass_at_depth_of_EXO_sonde_shallowest"
-        description: "the total biomass of cyanobacteria in micrograms per liter at 1.6 m. The sample within 2 m of the surface (z empty)"
+        long_name: "Brown_algae_biomass_at_depth_of_EXO_sonde"
+        description: "the total biomass of brown algae in micrograms per liter at 1.6 m"
         theme: "biological"
         latency: "irregular (manual samples, weekly to monthly)"
       BrownAlgae_ugL_sample_shallowest:
@@ -525,305 +182,11 @@ target_groups:
         description: "the total biomass of brown algae in micrograms per liter at 1.6 m. The sample within 2 m of the surface (z empty)"
         theme: "biological"
         latency: "irregular (manual samples, weekly to monthly)"
-      MixedAlgae_ugL_sample_shallowest:
+      CH4_umolL_sample:
         duration: "P1D"
         max_horizon: 35
-        long_name: "Cryptophyte_biomass_at_depth_of_EXO_sonde_shallowest"
-        description: "the total biomass of cryptophytes in micrograms per liter at 1.6 m. The sample within 2 m of the surface (z empty)"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TotalConc_ugL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_phytoplankton_biomass_at_the_EXO_depth_shallowest"
-        description: "Total phytoplankton biomass (FluoroProbe) at the depth of the EXO sonde (ug/L). The sample within 2 m of the surface (z empty)"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TN_ugL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_nitrogen_concentration_shallowest"
-        description: "daily sampled total nitrogen concentration mg/L. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TP_ugL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_phosphorus_concentration_shallowest"
-        description: "daily sampled total phosphorus concentration in mg/L. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      NH4_ugL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "ammonium_concentration_shallowest"
-        description: "daily sampled ammonium concentration in ug/L. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      NO3NO2_ugL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Nitrate_concentration_shallowest"
-        description: "daily sampled nitrate concentration in ug/L. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      SRP_ugL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_soluble_reactive_phosphorus_concentration_shallowest"
-        description: "daily sampled soluble reactive phosphorus concentration ug/L. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DOC_mgL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "dissolved_organic_carbon_concentration_shallowest"
-        description: "daily sampled dissolved organic carbon concentration in mg/L. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DIC_mgL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_organic_carbon_concentration_shallowest"
-        description: "daily sample dissolved organic carbon concentration in mg/L. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DC_mgL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_carbon_concentration_shallowest"
-        description: "daily sample dissolved carbon concentration in mg/L. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DN_mgL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_nitrogen_concentration_shallowest"
-        description: "daily sample dissolved nitrogen concentration in mg/L. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TFe_mgL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_iron_concentration_shallowest"
-        description: "daily sampled total iron concentration in mg/L. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      SFe_mgL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "soluble_iron_concentration_shallowest"
-        description: "daily sampled soluble iron concentration in mg/L. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TMn_mgL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_manganese_concentration_shallowest"
-        description: "daily sampled total manganese concentration in mg/L. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      SMn_mgL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Soluble_manganese_concentration_shallowest"
-        description: "daily sampled soluble manganese concentration in mg/L. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      CH4_umolL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_methane_shallowest"
-        description: "daily sampled dissolved methane in umol/L, taken at the surface. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      CO2_umolL_sample_shallowest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_carbon_dioxide_shallowest"
-        description: "daily sampled dissolved carbon dioxide in umol/L, taken at the surface. The sample within 2 m of the surface (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      Temp_C_mean_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Water_temperature_deepest"
-        description: "daily mean water temperature in degrees C, focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and thermistor. The sample within 2 m of the sediments (z empty)"
-        theme: "physical"
-        latency: "~ 1 day"
-      SpCond_uScm_mean_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Specific_conductance_deepest"
-        description: "daily mean specific conductance in microsiemens per centimeter from EXO. The sample within 2 m of the sediments (z empty)"
-        theme: "physical"
-        latency: "~ 1 day"
-      Chla_ugL_mean_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Chlorophyll_a_deepest"
-        description: "daily mean chlorophyll a in micrograms per liter from Exo; focal depths bvre = 1.5 m, fcre = 1.6 m. The sample within 2 m of the sediments (z empty)"
-        theme: "biological"
-        latency: "~ 1 day"
-      fDOM_QSU_mean_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "fluorescent_dissolved_organic_matter_deepest"
-        description: "daily mean fluorescent dissolved organic matter (quinine sulfate units) from EXO; focal depths bvre = 1.5 m, fcre = 1.6 m. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "~ 1 day"
-      Turbidity_FNU_mean_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Turbidity_deepest"
-        description: "daily mean turbidity in Formazin Nephelometric Units from EXO. The sample within 2 m of the sediments (z empty)"
-        theme: "physical"
-        latency: "~ 1 day"
-      Bloom_binary_mean_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Bloom_binary_deepest"
-        description: "binary indicator of bloom occurrence (Chla_ugL_mean > 20 ugL). The sample within 2 m of the sediments (z empty)"
-        theme: "biological"
-        latency: "~ 1 day"
-      DO_mgL_mean_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "oxygen_concentration_deepest"
-        description: "daily mean oxygen in milligrams per liter from EXO; focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and RDO. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "~ 1 day"
-      DOsat_percent_mean_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "oxygen_sat_deepest"
-        description: "daily mean oxygen percent saturation from EXO. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "~ 1 day"
-      GreenAlgae_ugL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Green_algae_biomass_at_depth_of_EXO_sonde_deepest"
-        description: "the total biomass of green algae in micrograms per liter at 1.6 m. The sample within 2 m of the sediments (z empty)"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      Bluegreens_ugL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Cyanobacteria_biomass_at_depth_of_EXO_sonde_deepest"
-        description: "the total biomass of cyanobacteria in micrograms per liter at 1.6 m. The sample within 2 m of the sediments (z empty)"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      BrownAlgae_ugL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Brown_algae_biomass_at_depth_of_EXO_sonde_deepest"
-        description: "the total biomass of brown algae in micrograms per liter at 1.6 m. The sample within 2 m of the sediments (z empty)"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      MixedAlgae_ugL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Cryptophyte_biomass_at_depth_of_EXO_sonde_deepest"
-        description: "the total biomass of cryptophytes in micrograms per liter at 1.6 m. The sample within 2 m of the sediments (z empty)"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TotalConc_ugL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_phytoplankton_biomass_at_the_EXO_depth_deepest"
-        description: "Total phytoplankton biomass (FluoroProbe) at the depth of the EXO sonde (ug/L). The sample within 2 m of the sediments (z empty)"
-        theme: "biological"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TN_ugL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_nitrogen_concentration_deepest"
-        description: "daily sampled total nitrogen concentration mg/L. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TP_ugL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_phosphorus_concentration_deepest"
-        description: "daily sampled total phosphorus concentration in mg/L. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      NH4_ugL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "ammonium_concentration_deepest"
-        description: "daily sampled ammonium concentration in ug/L. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      NO3NO2_ugL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Nitrate_concentration_deepest"
-        description: "daily sampled nitrate concentration in ug/L. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      SRP_ugL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_soluble_reactive_phosphorus_concentration_deepest"
-        description: "daily sampled soluble reactive phosphorus concentration ug/L. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DOC_mgL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "dissolved_organic_carbon_concentration_deepest"
-        description: "daily sampled dissolved organic carbon concentration in mg/L. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DIC_mgL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_organic_carbon_concentration_deepest"
-        description: "daily sample dissolved organic carbon concentration in mg/L. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DC_mgL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_carbon_concentration_deepest"
-        description: "daily sample dissolved carbon concentration in mg/L. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      DN_mgL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Dissolved_nitrogen_concentration_deepest"
-        description: "daily sample dissolved nitrogen concentration in mg/L. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TFe_mgL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_iron_concentration_deepest"
-        description: "daily sampled total iron concentration in mg/L. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      SFe_mgL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "soluble_iron_concentration_deepest"
-        description: "daily sampled soluble iron concentration in mg/L. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      TMn_mgL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Total_manganese_concentration_deepest"
-        description: "daily sampled total manganese concentration in mg/L. The sample within 2 m of the sediments (z empty)"
-        theme: "chemical"
-        latency: "irregular (manual samples, weekly to monthly)"
-      SMn_mgL_sample_deepest:
-        duration: "P1D"
-        max_horizon: 35
-        long_name: "Soluble_manganese_concentration_deepest"
-        description: "daily sampled soluble manganese concentration in mg/L. The sample within 2 m of the sediments (z empty)"
+        long_name: "Dissolved_methane"
+        description: "daily sampled dissolved methane in umol/L, taken at the surface"
         theme: "chemical"
         latency: "irregular (manual samples, weekly to monthly)"
       CH4_umolL_sample_deepest:
@@ -833,12 +196,208 @@ target_groups:
         description: "daily sampled dissolved methane in umol/L, taken at the surface. The sample within 2 m of the sediments (z empty)"
         theme: "chemical"
         latency: "irregular (manual samples, weekly to monthly)"
+      CH4_umolL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_methane_shallowest"
+        description: "daily sampled dissolved methane in umol/L, taken at the surface. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      CH4flux_umolm2s_mean:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Surface_methane_flux"
+        description: "mean daily flux of methane from reservoir surface umol per meter squared per second"
+        theme: "chemical"
+        latency: "~ 1 day"
+      CO2_umolL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_carbon_dioxide"
+        description: "daily sampled dissolved carbon dioxide in umol/L, taken at the surface"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
       CO2_umolL_sample_deepest:
         duration: "P1D"
         max_horizon: 35
         long_name: "Dissolved_carbon_dioxide_deepest"
         description: "daily sampled dissolved carbon dioxide in umol/L, taken at the surface. The sample within 2 m of the sediments (z empty)"
         theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      CO2_umolL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_carbon_dioxide_shallowest"
+        description: "daily sampled dissolved carbon dioxide in umol/L, taken at the surface. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      CO2flux_umolm2s_mean:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Surface_CO2_flux"
+        description: "mean daily flux of carbon dioxide from reservoir surface umol per meter squared per second"
+        theme: "chemical"
+        latency: "~ 1 day"
+      Chla_ugL_mean:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Chlorophyll_a"
+        description: "daily mean chlorophyll a in micrograms per liter from Exo; focal depths bvre = 1.5 m, fcre = 1.6 m"
+        theme: "biological"
+        latency: "~ 1 day"
+      Chla_ugL_mean_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Chlorophyll_a_shallowest"
+        description: "daily mean chlorophyll a in micrograms per liter from Exo; focal depths bvre = 1.5 m, fcre = 1.6 m. The sample within 2 m of the surface (z empty)"
+        theme: "biological"
+        latency: "~ 1 day"
+      ChlorophyllMaximum_depth_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Depth_of_the_maximum_chlorophyll_concentration"
+        description: "the depth of the maximum chlorophyll concentration"
+        theme: "biological"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DC_mgL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_carbon_concentration"
+        description: "daily sample dissolved carbon concentration in mg/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DC_mgL_sample_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_carbon_concentration_deepest"
+        description: "daily sample dissolved carbon concentration in mg/L. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DC_mgL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_carbon_concentration_shallowest"
+        description: "daily sample dissolved carbon concentration in mg/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DIC_mgL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_organic_carbon_concentration"
+        description: "daily sample dissolved organic carbon concentration in mg/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DIC_mgL_sample_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_organic_carbon_concentration_deepest"
+        description: "daily sample dissolved organic carbon concentration in mg/L. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DIC_mgL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_organic_carbon_concentration_shallowest"
+        description: "daily sample dissolved organic carbon concentration in mg/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DN_mgL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_nitrogen_concentration"
+        description: "daily sample dissolved nitrogen concentration in mg/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DN_mgL_sample_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_nitrogen_concentration_deepest"
+        description: "daily sample dissolved nitrogen concentration in mg/L. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DN_mgL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_nitrogen_concentration_shallowest"
+        description: "daily sample dissolved nitrogen concentration in mg/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DOC_mgL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "dissolved_organic_carbon_concentration"
+        description: "daily sampled dissolved organic carbon concentration in mg/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DOC_mgL_sample_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "dissolved_organic_carbon_concentration_deepest"
+        description: "daily sampled dissolved organic carbon concentration in mg/L. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DOC_mgL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "dissolved_organic_carbon_concentration_shallowest"
+        description: "daily sampled dissolved organic carbon concentration in mg/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DO_mgL_mean:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "oxygen_concentration"
+        description: "daily mean oxygen in milligrams per liter from EXO; focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and RDO"
+        theme: "chemical"
+        latency: "~ 1 day"
+      DO_mgL_mean_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "oxygen_concentration_deepest"
+        description: "daily mean oxygen in milligrams per liter from EXO; focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and RDO. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "~ 1 day"
+      DO_mgL_mean_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "oxygen_concentration_shallowest"
+        description: "daily mean oxygen in milligrams per liter from EXO; focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and RDO. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "~ 1 day"
+      DOsat_percent_mean:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "oxygen_sat"
+        description: "daily mean oxygen percent saturation from EXO"
+        theme: "chemical"
+        latency: "~ 1 day"
+      DOsat_percent_mean_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "oxygen_sat_deepest"
+        description: "daily mean oxygen percent saturation from EXO. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "~ 1 day"
+      DOsat_percent_mean_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "oxygen_sat_shallowest"
+        description: "daily mean oxygen percent saturation from EXO. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "~ 1 day"
+      DRSI_mgL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_silica_concentration"
+        description: "daily sampled silica concentration in mg/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      DeepChlorophyllMaximum_binary_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Presence_of_deep_chlorophyll_a_maximum"
+        description: "the presence or absence of a deep chlorophyll maximum, defined as ((1) a peak was present, with a biomass maximum at least 0.5 μg L−1 greater and 1.5× the magnitude of mean photic zone biomass (following Leach et al. 2018); and (2) the peak was deep, with a depth of maximum biomass below the top 10% of the water column); definition taken from Lofton et al. 2020"
+        theme: "biological"
         latency: "irregular (manual samples, weekly to monthly)"
       Flow_cms_mean:
         duration: "P1D"
@@ -847,6 +406,363 @@ target_groups:
         description: "daily discharge from inflow stream cubic meters per second"
         theme: "physical"
         latency: "~ 1 day"
+      GreenAlgaeCM_ugL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Green_algae_biomass_at_the_depth_of_maximum_biomass"
+        description: "the total biomass of green algae in micrograms per liter at the deep chlorophyll maximum"
+        theme: "biological"
+        latency: "irregular (manual samples, weekly to monthly)"
+      GreenAlgae_ugL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Green_algae_biomass_at_depth_of_EXO_sonde"
+        description: "the total biomass of green algae in micrograms per liter at 1.6 m"
+        theme: "biological"
+        latency: "irregular (manual samples, weekly to monthly)"
+      GreenAlgae_ugL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Green_algae_biomass_at_depth_of_EXO_sonde_shallowest"
+        description: "the total biomass of green algae in micrograms per liter at 1.6 m. The sample within 2 m of the surface (z empty)"
+        theme: "biological"
+        latency: "irregular (manual samples, weekly to monthly)"
+      MOM_binary_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Presence_of_metalimnetic_oxygen_minimum"
+        description: "presence or absence of metalimnetic oxygen minimum"
+        theme: "physical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      MixedAlgaeCM_ugL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Cryptophyte_biomass_at_the_chlorophyll_maximum"
+        description: "Cryptophyte biomass (FluoroProbe) at the depth of the chlorophyll maximum (ug/L)"
+        theme: "biological"
+        latency: "irregular (manual samples, weekly to monthly)"
+      MixedAlgae_ugL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Cryptophyte_biomass_at_depth_of_EXO_sonde"
+        description: "the total biomass of cryptophytes in micrograms per liter at 1.6 m"
+        theme: "biological"
+        latency: "irregular (manual samples, weekly to monthly)"
+      MixedAlgae_ugL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Cryptophyte_biomass_at_depth_of_EXO_sonde_shallowest"
+        description: "the total biomass of cryptophytes in micrograms per liter at 1.6 m. The sample within 2 m of the surface (z empty)"
+        theme: "biological"
+        latency: "irregular (manual samples, weekly to monthly)"
+      NH4_ugL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "ammonium_concentration"
+        description: "daily sampled ammonium concentration in ug/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      NH4_ugL_sample_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "ammonium_concentration_deepest"
+        description: "daily sampled ammonium concentration in ug/L. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      NH4_ugL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "ammonium_concentration_shallowest"
+        description: "daily sampled ammonium concentration in ug/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      NO3NO2_ugL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Nitrate_concentration"
+        description: "daily sampled nitrate concentration in ug/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      NO3NO2_ugL_sample_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Nitrate_concentration_deepest"
+        description: "daily sampled nitrate concentration in ug/L. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      NO3NO2_ugL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Nitrate_concentration_shallowest"
+        description: "daily sampled nitrate concentration in ug/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      SFe_mgL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "soluble_iron_concentration"
+        description: "daily sampled soluble iron concentration in mg/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      SFe_mgL_sample_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "soluble_iron_concentration_deepest"
+        description: "daily sampled soluble iron concentration in mg/L. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      SFe_mgL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "soluble_iron_concentration_shallowest"
+        description: "daily sampled soluble iron concentration in mg/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      SMn_mgL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Soluble_manganese_concentration"
+        description: "daily sampled soluble manganese concentration in mg/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      SMn_mgL_sample_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Soluble_manganese_concentration_deepest"
+        description: "daily sampled soluble manganese concentration in mg/L. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      SMn_mgL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Soluble_manganese_concentration_shallowest"
+        description: "daily sampled soluble manganese concentration in mg/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      SRP_ugL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_soluble_reactive_phosphorus_concentration"
+        description: "daily sampled soluble reactive phosphorus concentration ug/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      SRP_ugL_sample_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_soluble_reactive_phosphorus_concentration_deepest"
+        description: "daily sampled soluble reactive phosphorus concentration ug/L. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      SRP_ugL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_soluble_reactive_phosphorus_concentration_shallowest"
+        description: "daily sampled soluble reactive phosphorus concentration ug/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      SchmidtStability_Jm2_mean:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Schmidt_Stability"
+        description: "daily mean schimdt stability joules per square meter"
+        theme: "physical"
+        latency: "~ 1 day"
+      Secchi_m_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Secchi"
+        description: "Secchi depth in meters"
+        theme: "physical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      SpCond_uScm_mean:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Specific_conductance"
+        description: "daily mean specific conductance in microsiemens per centimeter from EXO"
+        theme: "physical"
+        latency: "~ 1 day"
+      SpCond_uScm_mean_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Specific_conductance_shallowest"
+        description: "daily mean specific conductance in microsiemens per centimeter from EXO. The sample within 2 m of the surface (z empty)"
+        theme: "physical"
+        latency: "~ 1 day"
+      TFe_mgL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_iron_concentration"
+        description: "daily sampled total iron concentration in mg/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      TFe_mgL_sample_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_iron_concentration_deepest"
+        description: "daily sampled total iron concentration in mg/L. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      TFe_mgL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_iron_concentration_shallowest"
+        description: "daily sampled total iron concentration in mg/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      TMn_mgL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_manganese_concentration"
+        description: "daily sampled total manganese concentration in mg/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      TMn_mgL_sample_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_manganese_concentration_deepest"
+        description: "daily sampled total manganese concentration in mg/L. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      TMn_mgL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_manganese_concentration_shallowest"
+        description: "daily sampled total manganese concentration in mg/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      TN_ugL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_nitrogen_concentration"
+        description: "daily sampled total nitrogen concentration mg/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      TN_ugL_sample_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_nitrogen_concentration_deepest"
+        description: "daily sampled total nitrogen concentration mg/L. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      TN_ugL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_nitrogen_concentration_shallowest"
+        description: "daily sampled total nitrogen concentration mg/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      TP_ugL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_phosphorus_concentration"
+        description: "daily sampled total phosphorus concentration in mg/L"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      TP_ugL_sample_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_phosphorus_concentration_deepest"
+        description: "daily sampled total phosphorus concentration in mg/L. The sample within 2 m of the sediments (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      TP_ugL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_phosphorus_concentration_shallowest"
+        description: "daily sampled total phosphorus concentration in mg/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
+      Temp_C_mean:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Water_temperature"
+        description: "daily mean water temperature in degrees C, focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and thermistor"
+        theme: "physical"
+        latency: "~ 1 day"
+      Temp_C_mean_deepest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Water_temperature_deepest"
+        description: "daily mean water temperature in degrees C, focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and thermistor. The sample within 2 m of the sediments (z empty)"
+        theme: "physical"
+        latency: "~ 1 day"
+      Temp_C_mean_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Water_temperature_shallowest"
+        description: "daily mean water temperature in degrees C, focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and thermistor. The sample within 2 m of the surface (z empty)"
+        theme: "physical"
+        latency: "~ 1 day"
+      ThermoclineDepth_m_mean:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Thermocline_depth"
+        description: "daily mean thermocline depth meters"
+        theme: "physical"
+        latency: "~ 1 day"
+      TotalConcCM_ugL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_phytoplankton_biomass_at_the_chlorophyll_maximum"
+        description: "Total phytoplankton biomass (FluoroProbe) at the depth of the chlorophyll maximum (ug/L)"
+        theme: "biological"
+        latency: "irregular (manual samples, weekly to monthly)"
+      TotalConc_ugL_sample:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_phytoplankton_biomass_at_the_EXO_depth"
+        description: "Total phytoplankton biomass (FluoroProbe) at the depth of the EXO sonde (ug/L)"
+        theme: "biological"
+        latency: "irregular (manual samples, weekly to monthly)"
+      TotalConc_ugL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Total_phytoplankton_biomass_at_the_EXO_depth_shallowest"
+        description: "Total phytoplankton biomass (FluoroProbe) at the depth of the EXO sonde (ug/L). The sample within 2 m of the surface (z empty)"
+        theme: "biological"
+        latency: "irregular (manual samples, weekly to monthly)"
+      Turbidity_FNU_mean:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Turbidity"
+        description: "daily mean turbidity in Formazin Nephelometric Units from EXO"
+        theme: "physical"
+        latency: "~ 1 day"
+      Turbidity_FNU_mean_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Turbidity_shallowest"
+        description: "daily mean turbidity in Formazin Nephelometric Units from EXO. The sample within 2 m of the surface (z empty)"
+        theme: "physical"
+        latency: "~ 1 day"
+      WaterLevel_m_mean:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Water_level"
+        description: "Daily mean water level: depth of the water column at the deepest point (m)"
+        theme: "physical"
+        latency: "~ 1 day"
+      fDOM_QSU_mean:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "fluorescent_dissolved_organic_matter"
+        description: "daily mean fluorescent dissolved organic matter (quinine sulfate units) from EXO; focal depths bvre = 1.5 m, fcre = 1.6 m"
+        theme: "chemical"
+        latency: "~ 1 day"
+      fDOM_QSU_mean_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "fluorescent_dissolved_organic_matter_shallowest"
+        description: "daily mean fluorescent dissolved organic matter (quinine sulfate units) from EXO; focal depths bvre = 1.5 m, fcre = 1.6 m. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "~ 1 day"
+      DRSI_mgL_sample_shallowest:
+        duration: "P1D"
+        max_horizon: 35
+        long_name: "Dissolved_silica_concentration_shallowest"
+        description: "daily sampled silica concentration in mg/L. The sample within 2 m of the surface (z empty)"
+        theme: "chemical"
+        latency: "irregular (manual samples, weekly to monthly)"
     # END GENERATED group_vars: Water
   Meteorology:
     targets_script: challenge/targets/meteorology_targets.R
@@ -859,7 +775,7 @@ target_groups:
       - {model_id: persistenceRW, method: persistence_rw, schedule: daily, args: {horizon: 35, n_members: 100}}
       - {model_id: mean, method: mean, schedule: daily, args: {horizon: 35, n_members: 100}}
     # BEGIN GENERATED group_vars: Meteorology (challenge/setup/generate_group_vars.R)
-    # From the v1 targets plus candidate _shallowest/_deepest variables (no inventory yet) and the variable sheet; 71 lines.
+    # From the Phase 0 inventory inventory_insitu_v2.csv and the variable sheet; 71 lines.
     group_vars:
       PAR_umolm2s_mean:
         duration: "P1D"
