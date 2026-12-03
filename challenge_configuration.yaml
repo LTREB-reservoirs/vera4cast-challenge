@@ -127,7 +127,7 @@ themes:
 targets:
   regular_grid: false
   snapshots:
-    every: none
+    every: weekly
 
 target_groups:
   Water:
