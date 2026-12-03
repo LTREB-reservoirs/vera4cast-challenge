@@ -23,6 +23,31 @@
     {
       "rel": "child",
       "type": "application/json",
+      "href": "Daily_Inflow_discharge/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Water_temperature/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Water_temperature_deepest/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Water_temperature_shallowest/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Thermocline_depth/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
       "href": "Daily_Water_level/collection.json"
     },
     {
@@ -61,7 +86,7 @@
   "extent": {
     "spatial": {
       "bbox": [
-        [-79.8159, 37.3129, -79.8159, 37.3129]
+        [-79.8357, 37.3078, -79.8159, 37.3129]
       ]
     },
     "temporal": {

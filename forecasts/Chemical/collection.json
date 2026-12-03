@@ -301,6 +301,11 @@
       "href": "Daily_fluorescent_dissolved_organic_matter_shallowest/collection.json"
     },
     {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Dissolved_silica_concentration_shallowest/collection.json"
+    },
+    {
       "rel": "parent",
       "type": "application/json",
       "href": "../collection.json"
@@ -343,7 +348,7 @@
       "interval": [
         [
           "2026-12-03T00:00:00Z",
-          "2027-01-06T00:00:00Z"
+          "2027-01-07T00:00:00Z"
         ]
       ]
     }

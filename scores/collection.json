@@ -11,6 +11,12 @@
     {
       "rel": "child",
       "type": "application/json",
+      "href": "Chemical/collection.json",
+      "title": "Chemical"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
       "href": "Physical/collection.json",
       "title": "Physical"
     },

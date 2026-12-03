@@ -11,6 +11,11 @@
     {
       "rel": "item",
       "type": "application/json",
+      "href": "./models/climatology.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
       "href": "./models/mean.json"
     },
     {
@@ -61,7 +66,7 @@
       "interval": [
         [
           "2026-12-03T00:00:00Z",
-          "2027-01-06T00:00:00Z"
+          "2027-01-07T00:00:00Z"
         ]
       ]
     }
