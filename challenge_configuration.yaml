@@ -41,12 +41,12 @@ supporting_data:
   - name: gefs-forecast
     duration: PT1H
     partition: reference_date
-    columns: forecasts
+    columns: weather
     description: "NOAA GEFS 35-day ensemble forecast (31 members) at fcre and bvre, from dynamical.org: each 00 UTC run since 2020-10-01, made hourly from GEFS's 3- and 6-hourly steps (instant variables interpolated; precipitation, radiation and cloud cover kept as averages over their step, short-wave radiation shaped by the sun's angle; each average is over the hour ending at datetime). Each run has 841 hours, from hour 0 (the run's time; averages there are the first step's). Same names, units and columns as FLARE's gefs4cast stage 2 files, plus latitude and longitude of the GEFS grid cell (fcre and bvre share one): site_id, latitude, longitude, reference_datetime, datetime, family, parameter (the member), variable, prediction. Variables: air_temperature (K), relative_humidity (0-1), air_pressure (Pa), precipitation_flux (kg m-2 s-1, = mm s-1), surface_downwelling_shortwave_flux_in_air and surface_downwelling_longwave_flux_in_air (W m-2), cloud_area_fraction (0-1), eastward_wind and northward_wind (m s-1; the gefs4cast stage files have these two swapped, these do not). NOAA NWS NCEP GEFS, processed by dynamical.org (CC BY 4.0)."
   - name: gefs-analysis
     duration: PT1H
     partition: year
-    columns: forecasts
+    columns: weather
     description: "NOAA GEFS analysis (the model's estimate of past weather) at fcre and bvre since 2015, from dynamical.org, made hourly as gefs-forecast is, in the same columns, names and units with parameter 0 and no reference_datetime. relative_humidity starts in 2020 (the analysis has none before). A few short gaps in the dataset (up to 12 hours, e.g. radiation and cloud cover on three nights of 2019) are filled by interpolating in time. The most recent 7 days may still change. NOAA NWS NCEP GEFS, processed by dynamical.org (CC BY 4.0)."
 # NOAA GEFS from dynamical.org, published hourly by the `weather` stage (the gefs-forecast and
 # gefs-analysis supporting data above). Every other setting has its default: the nine gefs4cast
