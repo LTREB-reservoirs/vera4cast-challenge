@@ -36,6 +36,24 @@ supporting_data:
   - name: hourly-met
     duration: PT1H
     description: "Hourly meteorology from the Falling Creek Reservoir met station (fcre)."
+  # NOAA GEFS weather from dynamical.org at fcre and bvre, made hourly by the `weather` stage
+  # (the `weather` block below; ?challengeci::run_weather). EFI long format.
+  - name: gefs-forecast
+    duration: PT1H
+    partition: reference_date
+    columns: forecasts
+    description: "NOAA GEFS 35-day ensemble forecast (31 members) at fcre and bvre, from dynamical.org: each 00 UTC run since 2020-10-01, made hourly from GEFS's 3- and 6-hourly steps (instant variables interpolated; precipitation, radiation and cloud cover kept as averages over their step, short-wave radiation shaped by the sun's angle; each average is over the hour ending at datetime). Columns: site_id, latitude and longitude of the GEFS grid cell (fcre and bvre share one), reference_datetime, datetime, family, parameter (the member), variable, prediction. Variables in dynamical.org's names and units: temperature_2m (degrees C), relative_humidity_2m (%), pressure_surface (Pa), precipitation_surface (kg m-2 s-1, = mm s-1), downward_short_wave_radiation_flux_surface and downward_long_wave_radiation_flux_surface (W m-2), total_cloud_cover_atmosphere (%), wind_u_10m and wind_v_10m (m s-1). NOAA NWS NCEP GEFS, processed by dynamical.org (CC BY 4.0)."
+  - name: gefs-analysis
+    duration: PT1H
+    partition: year
+    columns: forecasts
+    description: "NOAA GEFS analysis (the model's estimate of past weather) at fcre and bvre since 2015, from dynamical.org, made hourly as gefs-forecast is, in the same columns with parameter 0 and no reference_datetime. The most recent 7 days may still change. NOAA NWS NCEP GEFS, processed by dynamical.org (CC BY 4.0)."
+# NOAA GEFS from dynamical.org, published hourly by the `weather` stage (the gefs-forecast and
+# gefs-analysis supporting data above). Every other setting has its default: the nine gefs4cast
+# variables with long-wave, cloud cover and both wind components; 35 days; backfills to 2020-10-01
+# (forecast) and 2015-01-01 (analysis).
+weather:
+  sites: [fcre, bvre]
 # Scratch space used while scoring; files under it are deleted every run.
 scratch:
   endpoint: amnh1.osn.mghpcc.org

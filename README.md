@@ -35,6 +35,12 @@ registry/forecast_repos.csv    the registered repositories (vera4cast-models-v2 
   `max_horizon` (274 days) is the seasonal driver model's; hourly values are supporting data
   (`hourly-met`).
 
+**Weather (supporting data)**: the `weather` stage (`.github/workflows/weather.yaml`, 07:47 and 11:47
+UTC) publishes NOAA GEFS from dynamical.org at fcre and bvre, hourly: `gefs-forecast` (each 00 UTC run
+of the 35-day forecast, 31 members, one file per `reference_date`) and `gefs-analysis` (one file per
+year). The two sites share a GEFS grid cell. Backfill by running the workflow with `from` and `to`, a
+few months of runs at a time (each run takes about 15 s and 1 MB).
+
 Every configured variable gets the three engine baselines (100 ensemble members, which keeps each
 baseline file under the engine's 5 million row limit).
 
@@ -60,6 +66,11 @@ Secrets (Settings → Secrets and variables → Actions):
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | the OSN key for `bio230121-bucket01` (main store, scratch and the organizers' submissions folder) |
 | `EDI_ACCESS_KEY` | the EDI data portal, for the targets scripts (named in `ci$targets_secrets`; passed from engine v0.2.0-rc.4) |
 | `WORKFLOW_TOKEN` | optional, for the update-engine workflow |
+
+Registration by issue needs the label `register-repo` to exist (`gh label create register-repo`:
+GitHub adds a form's label only if it does), and the register trigger to grant `packages: read` next to
+`contents: write` and `issues: write` (it pulls the challenge image). If an issue gets no reply, edit it to
+run the workflow again; see the template's *Set up registration* for what each failure means.
 
 Then build the image (Actions → challenge-image), turn on GitHub Pages (the `gh-pages` branch),
 and check the repository:
