@@ -47,7 +47,7 @@ supporting_data:
     duration: PT1H
     partition: year
     columns: forecasts
-    description: "NOAA GEFS analysis (the model's estimate of past weather) at fcre and bvre since 2015, from dynamical.org, made hourly as gefs-forecast is, in the same columns with parameter 0 and no reference_datetime. The most recent 7 days may still change. NOAA NWS NCEP GEFS, processed by dynamical.org (CC BY 4.0)."
+    description: "NOAA GEFS analysis (the model's estimate of past weather) at fcre and bvre since 2015, from dynamical.org, made hourly as gefs-forecast is, in the same columns, names and units with parameter 0 and no reference_datetime. relative_humidity starts in 2020 (the analysis has none before). A few short gaps in the dataset (up to 12 hours, e.g. radiation and cloud cover on three nights of 2019) are filled by interpolating in time. The most recent 7 days may still change. NOAA NWS NCEP GEFS, processed by dynamical.org (CC BY 4.0)."
 # NOAA GEFS from dynamical.org, published hourly by the `weather` stage (the gefs-forecast and
 # gefs-analysis supporting data above). Every other setting has its default: the nine gefs4cast
 # variables with long-wave, cloud cover and both wind components; 35 days; backfills to 2020-10-01
