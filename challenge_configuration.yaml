@@ -72,6 +72,10 @@ credentials:
 submissions_endpoint: amnh1.osn.mghpcc.org
 submissions_bucket: bio230121-bucket01/vera4cast-v2/submissions
 submissions:
+  # Rows kept in each model's results file (submission_results/<model_id>.csv). Models check it
+  # to skip reforecasts already submitted, and a reforecast set is a few hundred files per model
+  # (sharded), so the default 200 would soon drop them.
+  results_max_rows: 5000
   repos:
     registry: registry/forecast_repos.csv
     issue_registration: true
