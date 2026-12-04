@@ -28,6 +28,16 @@
     {
       "rel": "child",
       "type": "application/json",
+      "href": "Daily_Specific_conductance/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Specific_conductance_shallowest/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
       "href": "Daily_Water_temperature/collection.json"
     },
     {
@@ -44,6 +54,16 @@
       "rel": "child",
       "type": "application/json",
       "href": "Daily_Thermocline_depth/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Turbidity/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Turbidity_shallowest/collection.json"
     },
     {
       "rel": "child",
@@ -93,7 +113,7 @@
       "interval": [
         [
           "2026-12-03T00:00:00Z",
-          "2026-12-03T00:00:00Z"
+          "2026-12-04T00:00:00Z"
         ]
       ]
     }

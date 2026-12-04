@@ -11,7 +11,67 @@
     {
       "rel": "item",
       "type": "application/json",
+      "href": "./models/arima_no_covariate.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/chronos2.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
       "href": "./models/climatology.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/ecmwf_aifs025.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/ecmwf_ifs025.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/ecmwf_seasonal_seamless.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/EDM.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/ETS.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/fableNNETAR.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/gem_global.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/gfs_seamless.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/google_weathernext2_ensemble.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/icon_seamless.json"
     },
     {
       "rel": "item",
@@ -21,7 +81,32 @@
     {
       "rel": "item",
       "type": "application/json",
+      "href": "./models/monthly_mean.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/ncep_aigefs025.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/persistence_constantSD.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
       "href": "./models/persistenceRW.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/ukmo_global_ensemble_20km.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/vera_prophet.json"
     },
     {
       "rel": "parent",
@@ -66,7 +151,7 @@
       "interval": [
         [
           "2026-12-03T00:00:00Z",
-          "2027-01-07T00:00:00Z"
+          "2027-06-03T00:00:00Z"
         ]
       ]
     }

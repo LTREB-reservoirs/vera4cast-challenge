@@ -11,6 +11,12 @@
     {
       "rel": "child",
       "type": "application/json",
+      "href": "Biological/collection.json",
+      "title": "Biological"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
       "href": "Chemical/collection.json",
       "title": "Chemical"
     },
@@ -69,7 +75,7 @@
       "interval": [
         [
           "2026-12-03T00:00:00Z",
-          "2026-12-03T00:00:00Z"
+          "2026-12-04T00:00:00Z"
         ]
       ]
     }

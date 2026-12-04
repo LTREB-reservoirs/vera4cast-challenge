@@ -33,12 +33,32 @@
     {
       "rel": "child",
       "type": "application/json",
+      "href": "Daily_oxygen_concentration_shallowest/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
       "href": "Daily_oxygen_sat/collection.json"
     },
     {
       "rel": "child",
       "type": "application/json",
       "href": "Daily_oxygen_sat_deepest/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_oxygen_sat_shallowest/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_fluorescent_dissolved_organic_matter/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_fluorescent_dissolved_organic_matter_shallowest/collection.json"
     },
     {
       "rel": "parent",
