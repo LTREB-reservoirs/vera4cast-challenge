@@ -1,0 +1,1 @@
+{"schema":1,"name":"tmwb_inflow","rows":[{"file":"challenge-model.yaml","status":"registered","reason":"forecasts are submitted to the submissions bucket","first_seen":"2026-12-04T02:05:13Z","source":"github.com/LTREB-reservoirs/vera4cast-models-v2"}]}

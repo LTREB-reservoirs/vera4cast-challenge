@@ -9,6 +9,7 @@ Forecasts are probabilistic (an ensemble of samples, or a distribution such as n
 - [Task description](https://ltreb-reservoirs.github.io/vera4cast-challenge/data/task.json): variables, horizons, sites, format, deadline, data addresses, scoring, tools (JSON)
 - [Forecast row schema](https://ltreb-reservoirs.github.io/vera4cast-challenge/data/forecast.schema.json): JSON Schema for one forecast row
 - [Instructions](https://ltreb-reservoirs.github.io/vera4cast-challenge/instructions.html): how to build, check and submit a forecast
+- [Reforecasts](https://ltreb-reservoirs.github.io/vera4cast-challenge/data/reforecasts.json): past dates with train, eval and weather files cut at each date: a test bed (JSON)
 - [Example submission](rqthomas/challenge-template-example-submission): a working repository, with an AGENTS.md
 
 ## Data
