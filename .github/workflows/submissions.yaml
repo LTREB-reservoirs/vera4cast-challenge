@@ -9,8 +9,8 @@ name: process-submissions
 
 on:
   # Staging: no schedule until VERA v2 goes live (plan Phase 7); run it by hand.
-  # schedule:
-  #   - cron: '23 */4 * * *'
+  schedule:
+     - cron: '23 */4 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
