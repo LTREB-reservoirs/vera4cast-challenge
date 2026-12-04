@@ -87,7 +87,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "./js/pages/model.js": "./js/pages/model.js?v=a25d08b4b1",
     "./js/pages/overview.js": "./js/pages/overview.js?v=1060854db6",
     "./js/pages/participate.js": "./js/pages/participate.js?v=a03e68821c",
-    "./js/pages/reforecasts.js": "./js/pages/reforecasts.js?v=2155b0b9c4",
+    "./js/pages/reforecasts.js": "./js/pages/reforecasts.js?v=31fd0f03b0",
     "./js/pages/targets.js": "./js/pages/targets.js?v=6ef16f9937",
     "./js/shell.js": "./js/shell.js?v=4bef00bbb1",
     "./js/snippets.js": "./js/snippets.js?v=a319cd4774",
@@ -193,7 +193,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>poisson</code>: <code>lambda</code></li>
 </ul>
 <p>If you are submitting a forecast that is not in the supported list, we recommend using the ensemble format and sampling from your distribution to generate a set of ensemble members that represents your forecast distribution.</p>
-<h4 data-number="5.0.2" id="ensemble-or-sample-forecast"><span class="header-section-number">5.0.2</span> Ensemble (or sample) forecast</h4>
+<h4 data-number="5.0.2" id="quantile-forecast"><span class="header-section-number">5.0.2</span> Quantile forecast</h4>
+<p>A model that predicts quantiles (quantile regression, many machine-learning and foundation models) can submit them directly: <code>family</code> is <code>quantile</code>, and each forecasted variable, site_id, depth and time has one row per quantile level, with the level in <code>parameter</code> (a number between 0 and 1, such as <code>0.025</code> or <code>0.5</code>) and the value at that level in <code>prediction</code>. Each forecast needs at least 9 levels, including <code>0.5</code>; a level may appear only once, and the values must not decrease as the level increases. More levels, reaching further into the tails, are scored more accurately: the 23 levels 0.01, 0.025, 0.05, 0.10, …, 0.95, 0.975, 0.99 are a good choice.</p>
+<p>A quantile forecast’s CRPS is approximated from its levels (twice the quantile, or pinball, loss at each level, weighted by the level’s share of 0 to 1; Laio and Tamea 2007, Gneiting and Ranjan 2011): within about 0.25% of the exact CRPS with 21 or 23 levels from 0.01 to 0.99, and about 5% above it with the nine levels 0.1 to 0.9. A set of quantiles has no density, so a quantile forecast has no log score. Its mean and standard deviation (for the summaries and plots) come from the quantile function, linear between the levels with normal tails beyond the outermost ones.</p>
+<h4 data-number="5.0.3" id="ensemble-or-sample-forecast"><span class="header-section-number">5.0.3</span> Ensemble (or sample) forecast</h4>
 <p>Ensemble (or sample) forecasts use the <code>family</code> value of <code>ensemble</code> and the <code>parameter</code> values are the ensemble index.</p>
 <p>When forecasts using the ensemble family are scored, we assume that the ensemble is a set of equally likely realizations sampled from a distribution comparable to that of the observations (i.e., no broad adjustments are required to make the ensemble more consistent with observations). This is referred to as a “perfect ensemble” by Bröcker and Smith (2007). Ensemble (or sample) forecasts are transformed to a probability distribution function (e.g., dressed) using the default methods in the <code>scoringRules</code> R package (empirical version of the quantile decomposition for the <code>crps</code>).</p>
 <!-- Default examples section. Override with the challenge's own
