@@ -919,7 +919,7 @@ dashboard:
     - Chla_ugL_mean_shallowest
     - WaterLevel_m_mean
     - AirTemp_C_mean
-  example_submission_repo: rqthomas/challenge-template-example-submission
+  example_submission_repo: LTREB-reservoirs/vera4cast-example-forecast
   extra_pages:
     - {href: learn-more.qmd, title: "Learn more"}
 
