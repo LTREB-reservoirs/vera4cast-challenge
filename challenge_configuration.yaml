@@ -146,7 +146,7 @@ reforecasts:
     # The weekly snapshots started in November 2026, after every origin.
     as_of: latency
     train_from: 2018-01-01
-    references: [climatology, persistenceRW]
+    references: [climatology, persistenceRW, mean]
 
 target_groups:
   Water:
