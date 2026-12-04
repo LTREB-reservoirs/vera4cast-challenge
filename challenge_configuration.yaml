@@ -137,13 +137,13 @@ targets:
 # `reforecast` workflow; teams submit under reforecasts/<id>/ in their repositories.
 reforecasts:
   - id: vera-water-2024-v1
-    title: "VERA water quality, weekly origins in 2024"
+    title: "VERA water quality, weekly reference dates in 2024"
     group: Water
     variables: [Temp_C_mean, DO_mgL_mean, Chla_ugL_mean]
     sites: [fcre, bvre]
     reference_dates: {from: 2024-01-07, to: 2024-12-29, every: P7D}
     horizon: 35
-    # The weekly snapshots started in November 2026, after every origin.
+    # The weekly snapshots started in November 2026, after every reference date.
     as_of: latency
     train_from: 2018-01-01
     references: [climatology, persistenceRW, mean]
