@@ -83,6 +83,9 @@ submissions:
     anonymous_access: false
   # The engine's baselines are written straight to the forecasts bucket.
   baselines_destination: forecasts_bucket
+  # Drop real-time rows dated more than this many days before they are published (a forecast
+  # for a past date belongs under reforecasts/). Dry-run the submissions stage before turning it on.
+  # max_late_days: 5
 
 # POSITIONS ------------------------------------------------------------------
 # A variable measured at several depths or heights has a row per position: `z` in metres and
@@ -128,6 +131,22 @@ targets:
   regular_grid: false
   snapshots:
     every: weekly
+
+# Reforecasts: forecasts made now for past dates with only the data that existed on each date, a
+# test bed before forecasting in real time (?challengeci::reforecast_sets). Built once by the
+# `reforecast` workflow; teams submit under reforecasts/<id>/ in their repositories.
+reforecasts:
+  - id: vera-water-2024-v1
+    title: "VERA water quality, weekly origins in 2024"
+    group: Water
+    variables: [Temp_C_mean, DO_mgL_mean, Chla_ugL_mean]
+    sites: [fcre, bvre]
+    reference_dates: {from: 2024-01-07, to: 2024-12-29, every: P7D}
+    horizon: 35
+    # The weekly snapshots started in November 2026, after every origin.
+    as_of: latency
+    train_from: 2018-01-01
+    references: [climatology, persistenceRW]
 
 target_groups:
   Water:
@@ -263,6 +282,7 @@ target_groups:
         description: "daily mean chlorophyll a in micrograms per liter from Exo; focal depths bvre = 1.5 m, fcre = 1.6 m"
         theme: "biological"
         latency: "~ 1 day"
+        latency_days: 1
       Chla_ugL_mean_shallowest:
         duration: "P1D"
         max_horizon: 35
@@ -368,6 +388,7 @@ target_groups:
         description: "daily mean oxygen in milligrams per liter from EXO; focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and RDO"
         theme: "chemical"
         latency: "~ 1 day"
+        latency_days: 1
       DO_mgL_mean_deepest:
         duration: "P1D"
         max_horizon: 35
@@ -697,6 +718,7 @@ target_groups:
         description: "daily mean water temperature in degrees C, focal depths bvre = 1.5 m, fcre = 1.6 m, measured using EXO and thermistor"
         theme: "physical"
         latency: "~ 1 day"
+        latency_days: 1
       Temp_C_mean_deepest:
         duration: "P1D"
         max_horizon: 35
