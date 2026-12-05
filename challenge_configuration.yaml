@@ -910,7 +910,7 @@ dashboard:
   tagline: 'Forecast water quality in two drinking-water reservoirs in Virginia, every day.'
   contact_email: 'rqthomas@vt.edu'
   n_plot_sites: 2
-  horizons: [7, 14, 30]
+  horizons: [3, 7, 14, 30]
   settle_days: 2
   # The menus list these first (under "Featured"); the first opens the pages. The other ~100
   # variables are a menu by theme away (more than menu_max_variables switches to two steps).
