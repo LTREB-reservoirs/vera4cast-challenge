@@ -5,20 +5,21 @@
   ],
   "type": "Feature",
   "id": "vera_prophet_GreenAlgae_ugL_sample_P1D_summaries",
-  "bbox": [-79.8372, 37.3032, -79.8372, 37.3032],
+  "bbox": [-79.8372, 37.3032, -79.8159, 37.3129],
   "geometry": {
     "type": "MultiPoint",
     "coordinates": [
+      [-79.8159, 37.3129],
       [-79.8372, 37.3032]
     ]
   },
   "properties": {
     "title": "vera_prophet",
-    "description": "All summaries for the Daily_Green_algae_biomass_at_depth_of_EXO_sonde variable for the vera_prophet model. Information for the model is provided as follows: Facebook's Prophet (trend plus yearly and weekly seasonality) fitted to each series. Its 80% interval is converted to a standard deviation, giving a normal distribution at each day. A benchmark kept by the VERA team. Changes from the v1 submissions: rewritten for v2 as one model for each site, variable and position (z, z_ref) of every variable the challenge configures, replacing v1's fixed list of variables and depths; each forecast covers the days after the reference date.. The model predicts this variable at the following sites: fcre. Summaries are the forecast statistics of the raw forecasts (i.e., mean, median, confidence intervals).",
-    "datetime": "2026-12-02T00:00:00Z",
-    "updated": "2026-12-02T00:00:00Z",
+    "description": "All summaries for the Daily_Green_algae_biomass_at_depth_of_EXO_sonde variable for the vera_prophet model. Information for the model is provided as follows: Facebook's Prophet (trend plus yearly and weekly seasonality) fitted to each series. Its 80% interval is converted to a standard deviation, giving a normal distribution at each day. A benchmark kept by the VERA team. Changes from the v1 submissions: rewritten for v2 as one model for each site, variable and position (z, z_ref) of every variable the challenge configures, replacing v1's fixed list of variables and depths; each forecast covers the days after the reference date.. The model predicts this variable at the following sites: bvre, fcre. Summaries are the forecast statistics of the raw forecasts (i.e., mean, median, confidence intervals).",
+    "datetime": "2026-12-04T00:00:00Z",
+    "updated": "2026-12-04T00:00:00Z",
     "start_datetime": "2026-12-03T00:00:00Z",
-    "end_datetime": "2027-01-06T00:00:00Z",
+    "end_datetime": "2027-01-08T00:00:00Z",
     "providers": [
       {
         "url": "https://github.com/LTREB-reservoirs",
@@ -47,6 +48,7 @@
       "GreenAlgae_ugL_sample",
       "Daily",
       "P1D",
+      "bvre",
       "fcre"
     ],
     "table:columns": [
@@ -209,7 +211,7 @@
       "type": "text/plain",
       "title": "Model Sites",
       "href": "sites.csv",
-      "description": "fcre"
+      "description": "bvre, fcre"
     },
     "4": {
       "type": "application/x-parquet",

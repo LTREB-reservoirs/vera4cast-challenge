@@ -16,12 +16,27 @@
     {
       "rel": "item",
       "type": "application/json",
+      "href": "./models/fdom_AR_dwh.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/inflow_gefsClimAED.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
       "href": "./models/mean.json"
     },
     {
       "rel": "item",
       "type": "application/json",
       "href": "./models/persistenceRW.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/tmwb_inflow.json"
     },
     {
       "rel": "parent",
@@ -66,7 +81,7 @@
       "interval": [
         [
           "2026-12-03T00:00:00Z",
-          "2027-01-08T00:00:00Z"
+          "2027-01-09T00:00:00Z"
         ]
       ]
     }

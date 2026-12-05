@@ -21,6 +21,11 @@
     {
       "rel": "item",
       "type": "application/json",
+      "href": "./models/chronos2_quantile.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
       "href": "./models/climatology.json"
     },
     {
@@ -51,6 +56,11 @@
     {
       "rel": "item",
       "type": "application/json",
+      "href": "./models/fableNNETAR_benchmark.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
       "href": "./models/gem_global.json"
     },
     {
@@ -72,6 +82,11 @@
       "rel": "item",
       "type": "application/json",
       "href": "./models/monthly_mean.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/noaa_gefs_dynamical.json"
     },
     {
       "rel": "item",

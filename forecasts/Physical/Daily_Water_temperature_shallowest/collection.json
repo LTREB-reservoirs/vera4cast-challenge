@@ -21,6 +21,11 @@
     {
       "rel": "item",
       "type": "application/json",
+      "href": "./models/chronos2_quantile.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
       "href": "./models/climatology.json"
     },
     {
@@ -42,6 +47,11 @@
       "rel": "item",
       "type": "application/json",
       "href": "./models/fableNNETAR.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
+      "href": "./models/fableNNETAR_benchmark.json"
     },
     {
       "rel": "item",
@@ -111,7 +121,7 @@
       "interval": [
         [
           "2026-12-03T00:00:00Z",
-          "2027-01-08T00:00:00Z"
+          "2027-01-09T00:00:00Z"
         ]
       ]
     }
