@@ -15,10 +15,10 @@
   "properties": {
     "title": "co2_insitu_lm_Dom",
     "description": "All summaries for the Daily_Dissolved_carbon_dioxide variable for the co2_insitu_lm_Dom model. Information for the model is provided as follows: Linear model of daily surface (0.1 m) CO2 at FCR on the previous day's CO2, air temperature, chlorophyll-a and CO2 flux, run forward over the NOAA GEFS ensemble with initial-condition and parameter (coefficient standard error) uncertainty. A participant's model, run by the VERA team. Changes from the v1 submissions: none to the model; it reads the v2 targets and NOAA GEFS weather from dynamical.org.. The model predicts this variable at the following sites: fcre. Summaries are the forecast statistics of the raw forecasts (i.e., mean, median, confidence intervals).",
-    "datetime": "2026-12-04T00:00:00Z",
-    "updated": "2026-12-04T00:00:00Z",
+    "datetime": "2026-12-05T00:00:00Z",
+    "updated": "2026-12-06T00:00:00Z",
     "start_datetime": "2026-12-05T00:00:00Z",
-    "end_datetime": "2027-01-07T00:00:00Z",
+    "end_datetime": "2027-01-08T00:00:00Z",
     "providers": [
       {
         "url": "https://github.com/LTREB-reservoirs",

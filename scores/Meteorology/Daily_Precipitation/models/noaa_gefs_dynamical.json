@@ -15,10 +15,10 @@
   "properties": {
     "title": "noaa_gefs_dynamical",
     "description": "All scores for the Daily_Precipitation variable for the noaa_gefs_dynamical model. Information for the model is provided as follows: NOAA's Global Ensemble Forecast System (GEFS; 31 members, 35 days), read from dynamical.org (the 00 UTC run of the reference date) and summarised to daily air temperature, humidity, rain, wind speed, shortwave radiation and pressure for the Falling Creek Reservoir met station: hourly values are made from the 3- and 6-hourly steps (instant variables interpolated, averages kept over their step, short-wave shaped by the sun's angle), wind speed is worked out from the wind components each hour, and only complete days are submitted. One member per GEFS member. It forecasts the weather, not the reservoir, and is the same forecast the challenge publishes hourly as supporting data. New in v2. Kept by the VERA team.. The model predicts this variable at the following sites: fcre. Scores are metrics that describe how well forecasts compare to observations. The scores catalog includes summaries of the forecasts (i.e., mean, median, confidence intervals), matched observations (if available), and scores (metrics of how well the model distribution compares to observations).",
-    "datetime": "2026-12-03T00:00:00Z",
-    "updated": "2026-12-04T00:00:00Z",
+    "datetime": "2026-12-04T00:00:00Z",
+    "updated": "2026-12-05T00:00:00Z",
     "start_datetime": "2026-12-04T00:00:00Z",
-    "end_datetime": "2026-12-05T00:00:00Z",
+    "end_datetime": "2026-12-06T00:00:00Z",
     "providers": [
       {
         "url": "https://github.com/LTREB-reservoirs",
