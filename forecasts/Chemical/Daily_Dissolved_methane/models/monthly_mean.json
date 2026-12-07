@@ -17,10 +17,10 @@
   "properties": {
     "title": "monthly_mean",
     "description": "All forecasts for the Daily_Dissolved_methane variable for the monthly_mean model. Information for the model is provided as follows: Each forecast day gets the mean of its calendar month over the whole record, with the median of the monthly standard deviations as its spread (a normal distribution). A benchmark kept by the VERA team. Changes from the v1 submissions: rewritten for v2 as one model for each site, variable and position (z, z_ref) of every variable the challenge configures, replacing v1's fixed list of variables and depths; each forecast covers the days after the reference date.. The model predicts this variable at the following sites: bvre, fcre, tubr. Forecasts are the raw forecasts that include all ensemble members or distribution parameters. Due to the size of the raw forecasts, we recommend accessing the forecast summaries or scores to analyze forecasts (unless you need the individual ensemble members).",
-    "datetime": "2026-12-05T00:00:00Z",
+    "datetime": "2026-12-06T00:00:00Z",
     "updated": "2026-12-06T00:00:00Z",
     "start_datetime": "2026-12-03T00:00:00Z",
-    "end_datetime": "2027-01-09T00:00:00Z",
+    "end_datetime": "2027-01-10T00:00:00Z",
     "providers": [
       {
         "url": "https://github.com/LTREB-reservoirs",

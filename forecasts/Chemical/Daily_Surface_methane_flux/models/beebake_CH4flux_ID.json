@@ -15,10 +15,10 @@
   "properties": {
     "title": "beebake_CH4flux_ID",
     "description": "All forecasts for the Daily_Surface_methane_flux variable for the beebake_CH4flux_ID model. Information for the model is provided as follows: Linear regression of daily CH4 flux at FCR on daily mean air temperature and wind speed, driven by the 31-member NOAA GEFS forecast, with normal noise (residual SD) added to each member. A participant's model, run by the VERA team. Changes from the v1 submissions: the forecast is driven by the GEFS weather forecast (v1 read past weather for the forecast days, so it had almost no forecast days); wind speed is computed from daily mean wind components; weather is from dynamical.org.. The model predicts this variable at the following sites: fcre. Forecasts are the raw forecasts that include all ensemble members or distribution parameters. Due to the size of the raw forecasts, we recommend accessing the forecast summaries or scores to analyze forecasts (unless you need the individual ensemble members).",
-    "datetime": "2026-12-05T00:00:00Z",
+    "datetime": "2026-12-06T00:00:00Z",
     "updated": "2026-12-06T00:00:00Z",
     "start_datetime": "2026-12-05T00:00:00Z",
-    "end_datetime": "2027-01-04T00:00:00Z",
+    "end_datetime": "2027-01-05T00:00:00Z",
     "providers": [
       {
         "url": "https://github.com/LTREB-reservoirs",

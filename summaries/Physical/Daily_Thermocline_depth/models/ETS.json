@@ -15,10 +15,10 @@
   "properties": {
     "title": "ETS",
     "description": "All summaries for the Daily_Thermocline_depth variable for the ETS model. Information for the model is provided as follows: Exponential smoothing state-space model (fable::ETS) fitted to each series' daily history, with the model form chosen automatically (the log scale for chlorophyll). The forecast is a bootstrapped ensemble from the model's residuals. A benchmark kept by the VERA team. Changes from the v1 submissions: rewritten for v2 as one model for each site, variable and position (z, z_ref) of every variable the challenge configures, replacing v1's fixed list of variables and depths; each forecast covers the days after the reference date; 100 bootstrapped members instead of 500.. The model predicts this variable at the following sites: bvre. Summaries are the forecast statistics of the raw forecasts (i.e., mean, median, confidence intervals).",
-    "datetime": "2026-12-05T00:00:00Z",
+    "datetime": "2026-12-06T00:00:00Z",
     "updated": "2026-12-06T00:00:00Z",
     "start_datetime": "2026-12-03T00:00:00Z",
-    "end_datetime": "2027-01-09T00:00:00Z",
+    "end_datetime": "2027-01-10T00:00:00Z",
     "providers": [
       {
         "url": "https://github.com/LTREB-reservoirs",
