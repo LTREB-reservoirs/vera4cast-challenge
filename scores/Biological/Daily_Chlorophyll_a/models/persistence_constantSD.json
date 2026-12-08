@@ -15,10 +15,10 @@
   "properties": {
     "title": "persistence_constantSD",
     "description": "All scores for the Daily_Chlorophyll_a variable for the persistence_constantSD model. Information for the model is provided as follows: The last observation carried forward, with the standard deviation of the day-to-day changes as a constant spread (a normal distribution). A benchmark kept by the VERA team. Changes from the v1 submissions: rewritten for v2 as one model for each site, variable and position (z, z_ref) of every variable the challenge configures, replacing v1's fixed list of variables and depths; each forecast covers the days after the reference date.. The model predicts this variable at the following sites: bvre. Scores are metrics that describe how well forecasts compare to observations. The scores catalog includes summaries of the forecasts (i.e., mean, median, confidence intervals), matched observations (if available), and scores (metrics of how well the model distribution compares to observations).",
-    "datetime": "2026-12-05T00:00:00Z",
+    "datetime": "2026-12-06T00:00:00Z",
     "updated": "2026-12-06T00:00:00Z",
     "start_datetime": "2026-12-03T00:00:00Z",
-    "end_datetime": "2026-12-06T00:00:00Z",
+    "end_datetime": "2026-12-07T00:00:00Z",
     "providers": [
       {
         "url": "https://github.com/LTREB-reservoirs",
