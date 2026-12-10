@@ -71,6 +71,11 @@
     {
       "rel": "item",
       "type": "application/json",
+      "href": "./models/spcond_AR_abp.json"
+    },
+    {
+      "rel": "item",
+      "type": "application/json",
       "href": "./models/spcond_RF_abp.json"
     },
     {
@@ -121,7 +126,7 @@
       "interval": [
         [
           "2026-12-03T00:00:00Z",
-          "2026-12-08T00:00:00Z"
+          "2026-12-09T00:00:00Z"
         ]
       ]
     }

@@ -16,10 +16,10 @@
   "properties": {
     "title": "fableNNETAR",
     "description": "All summaries for the Daily_Chlorophyll_a variable for the fableNNETAR model. Information for the model is provided as follows: Neural network autoregression (fable::NNETAR) on log(chlorophyll-a + 0.001), fitted to interpolated daily EXO chlorophyll-a at FCR and BVR; 500 bootstrapped members; bloom probability is the share of members at or above 20 ug/L. A participant's model, run by the VERA team. Changes from the v1 submissions: the bloom probability is the share of the 500 members at or above 20 ug/L (v1 divided their count by 1000, so it could not exceed 0.5).. The model predicts this variable at the following sites: bvre, fcre. Summaries are the forecast statistics of the raw forecasts (i.e., mean, median, confidence intervals).",
-    "datetime": "2026-12-09T00:00:00Z",
-    "updated": "2026-12-09T00:00:00Z",
+    "datetime": "2026-12-10T00:00:00Z",
+    "updated": "2026-12-10T00:00:00Z",
     "start_datetime": "2026-12-03T00:00:00Z",
-    "end_datetime": "2027-01-13T00:00:00Z",
+    "end_datetime": "2027-01-14T00:00:00Z",
     "providers": [
       {
         "url": "https://github.com/LTREB-reservoirs",
