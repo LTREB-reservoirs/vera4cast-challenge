@@ -15,10 +15,10 @@
   "properties": {
     "title": "inflow_gefsClimAED",
     "description": "All forecasts for the Daily_Water_temperature variable for the inflow_gefsClimAED model. Information for the model is provided as follows: Tunnel Branch inflow forecast; nutrients, CH4, CO2 and DIC from a day-of-year climatology (31 normal draws per day), discharge from a linear model on daily and 5-day precipitation and water temperature from a linear model on 5-day mean air temperature, both driven by the 31-member NOAA GEFS forecast. Used as inflow drivers by FLARE-AED. A participant's model, run by the VERA team. Changes from the v1 submissions: the forecast precipitation fed to the discharge model is now in mm per day, the units it is fitted on (v1 gave it about 1/3600 of that, so its discharge was almost constant); gaps in the observations are interpolated in date order (v1 filled the days after a gap with the last value); members are numbered 0-30 for every variable; weather is NOAA GEFS from dynamical.org.. The model predicts this variable at the following sites: tubr. Forecasts are the raw forecasts that include all ensemble members or distribution parameters. Due to the size of the raw forecasts, we recommend accessing the forecast summaries or scores to analyze forecasts (unless you need the individual ensemble members).",
-    "datetime": "2026-12-06T00:00:00Z",
-    "updated": "2026-12-06T00:00:00Z",
+    "datetime": "2026-12-11T00:00:00Z",
+    "updated": "2026-12-11T00:00:00Z",
     "start_datetime": "2026-12-05T00:00:00Z",
-    "end_datetime": "2027-01-07T00:00:00Z",
+    "end_datetime": "2027-01-12T00:00:00Z",
     "providers": [
       {
         "url": "https://github.com/LTREB-reservoirs",

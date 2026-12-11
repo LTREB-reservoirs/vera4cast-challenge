@@ -33,12 +33,97 @@
     {
       "rel": "child",
       "type": "application/json",
+      "href": "Daily_Cyanobacteria_biomass_at_the_depth_of_maximum_biomass/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Cyanobacteria_biomass_at_depth_of_EXO_sonde/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Cyanobacteria_biomass_at_depth_of_EXO_sonde_shallowest/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Brown_algae_biomass_at_the_depth_of_maximum_biomass/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Brown_algae_biomass_at_depth_of_EXO_sonde/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Brown_algae_biomass_at_depth_of_EXO_sonde_shallowest/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
       "href": "Daily_Chlorophyll_a/collection.json"
     },
     {
       "rel": "child",
       "type": "application/json",
       "href": "Daily_Chlorophyll_a_shallowest/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Depth_of_the_maximum_chlorophyll_concentration/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Presence_of_deep_chlorophyll_a_maximum/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Green_algae_biomass_at_the_depth_of_maximum_biomass/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Green_algae_biomass_at_depth_of_EXO_sonde/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Green_algae_biomass_at_depth_of_EXO_sonde_shallowest/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Cryptophyte_biomass_at_the_chlorophyll_maximum/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Cryptophyte_biomass_at_depth_of_EXO_sonde/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Cryptophyte_biomass_at_depth_of_EXO_sonde_shallowest/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Total_phytoplankton_biomass_at_the_chlorophyll_maximum/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Total_phytoplankton_biomass_at_the_EXO_depth/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Total_phytoplankton_biomass_at_the_EXO_depth_shallowest/collection.json"
     },
     {
       "rel": "parent",
@@ -83,7 +168,7 @@
       "interval": [
         [
           "2026-12-03T00:00:00Z",
-          "2026-12-09T00:00:00Z"
+          "2026-12-10T00:00:00Z"
         ]
       ]
     }

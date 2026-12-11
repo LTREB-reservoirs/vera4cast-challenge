@@ -15,10 +15,10 @@
   "properties": {
     "title": "fdom_AR_dwh",
     "description": "All summaries for the Daily_dissolved_organic_carbon_concentration variable for the fdom_AR_dwh model. Information for the model is provided as follows: Linear AR(1) model of daily fDOM with shortwave radiation, precipitation and lagged precipitation (NOAA GEFS) and the FLARE water temperature forecast as covariates; DOC from a linear fDOM-DOC conversion. A participant's model, run by the VERA team. Changes from the v1 submissions: the model is fitted on daily mean rain and shortwave, the same daily means it is forecast with (v1 fitted on the value at 00:00 UTC); a site whose inputs are missing no longer stops the other site; weather is NOAA GEFS from dynamical.org.. The model predicts this variable at the following sites: bvre. Summaries are the forecast statistics of the raw forecasts (i.e., mean, median, confidence intervals).",
-    "datetime": "2026-12-09T00:00:00Z",
-    "updated": "2026-12-10T00:00:00Z",
+    "datetime": "2026-12-10T00:00:00Z",
+    "updated": "2026-12-11T00:00:00Z",
     "start_datetime": "2026-12-04T00:00:00Z",
-    "end_datetime": "2027-01-12T00:00:00Z",
+    "end_datetime": "2027-01-13T00:00:00Z",
     "providers": [
       {
         "url": "https://github.com/LTREB-reservoirs",

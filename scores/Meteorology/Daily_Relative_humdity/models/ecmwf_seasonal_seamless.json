@@ -15,10 +15,10 @@
   "properties": {
     "title": "ecmwf_seasonal_seamless",
     "description": "All scores for the Daily_Relative_humdity variable for the ecmwf_seasonal_seamless model. Information for the model is provided as follows: The ECMWF seasonal forecast (EC46 for the first 46 days, then SEAS5, up to 214 days), downloaded from Open-Meteo for the Falling Creek Reservoir met station and summarised to daily air temperature, humidity, rain, wind, shortwave radiation and pressure. Submitted as an ensemble, one member per weather-model member. It forecasts the weather, not the reservoir, and is offered so that participants can compare weather forecasts with the met station's observations. Kept by the VERA team. Changes from the v1 submissions: a weather variable the model gives only as missing values is left out (v1 summed missing precipitation to 0), and only complete days are submitted.. The model predicts this variable at the following sites: fcre. Scores are metrics that describe how well forecasts compare to observations. The scores catalog includes summaries of the forecasts (i.e., mean, median, confidence intervals), matched observations (if available), and scores (metrics of how well the model distribution compares to observations).",
-    "datetime": "2026-12-09T00:00:00Z",
-    "updated": "2026-12-09T00:00:00Z",
+    "datetime": "2026-12-10T00:00:00Z",
+    "updated": "2026-12-11T00:00:00Z",
     "start_datetime": "2026-12-03T00:00:00Z",
-    "end_datetime": "2026-12-10T00:00:00Z",
+    "end_datetime": "2026-12-11T00:00:00Z",
     "providers": [
       {
         "url": "https://github.com/LTREB-reservoirs",

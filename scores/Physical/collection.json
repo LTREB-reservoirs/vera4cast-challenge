@@ -28,7 +28,17 @@
     {
       "rel": "child",
       "type": "application/json",
+      "href": "Daily_Presence_of_metalimnetic_oxygen_minimum/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
       "href": "Daily_Schmidt_Stability/collection.json"
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "Daily_Secchi/collection.json"
     },
     {
       "rel": "child",
@@ -118,7 +128,7 @@
       "interval": [
         [
           "2026-12-03T00:00:00Z",
-          "2026-12-10T00:00:00Z"
+          "2026-12-11T00:00:00Z"
         ]
       ]
     }
