@@ -5,20 +5,21 @@
   ],
   "type": "Feature",
   "id": "fableNNETAR_benchmark_MixedAlgae_ugL_sample_shallowest_P1D_summaries",
-  "bbox": [-79.8372, 37.3032, -79.8372, 37.3032],
+  "bbox": [-79.8372, 37.3032, -79.8159, 37.3129],
   "geometry": {
     "type": "MultiPoint",
     "coordinates": [
+      [-79.8159, 37.3129],
       [-79.8372, 37.3032]
     ]
   },
   "properties": {
     "title": "fableNNETAR_benchmark",
-    "description": "All summaries for the Daily_Cryptophyte_biomass_at_depth_of_EXO_sonde_shallowest variable for the fableNNETAR_benchmark model. Information for the model is provided as follows: A feed-forward neural network autoregression (fable::NNETAR) fitted to the last three years of each series, on the log scale for chlorophyll. The forecast is a bootstrapped ensemble. A benchmark kept by the VERA team. Changes from the v1 submissions: rewritten for v2 as one model for each site, variable and position (z, z_ref) of every variable the challenge configures, replacing v1's fixed list of variables and depths; each forecast covers the days after the reference date; 100 bootstrapped members instead of 500, fitted to the last three years; it was fableNNETAR in v1.. The model predicts this variable at the following sites: fcre. Summaries are the forecast statistics of the raw forecasts (i.e., mean, median, confidence intervals).",
-    "datetime": "2026-12-24T00:00:00Z",
+    "description": "All summaries for the Daily_Cryptophyte_biomass_at_depth_of_EXO_sonde_shallowest variable for the fableNNETAR_benchmark model. Information for the model is provided as follows: A feed-forward neural network autoregression (fable::NNETAR) fitted to the last three years of each series, on the log scale for chlorophyll. The forecast is a bootstrapped ensemble. A benchmark kept by the VERA team. Changes from the v1 submissions: rewritten for v2 as one model for each site, variable and position (z, z_ref) of every variable the challenge configures, replacing v1's fixed list of variables and depths; each forecast covers the days after the reference date; 100 bootstrapped members instead of 500, fitted to the last three years; it was fableNNETAR in v1.. The model predicts this variable at the following sites: bvre, fcre. Summaries are the forecast statistics of the raw forecasts (i.e., mean, median, confidence intervals).",
+    "datetime": "2026-12-25T00:00:00Z",
     "updated": "2026-12-25T00:00:00Z",
     "start_datetime": "2026-12-05T00:00:00Z",
-    "end_datetime": "2027-01-28T00:00:00Z",
+    "end_datetime": "2027-01-29T00:00:00Z",
     "providers": [
       {
         "url": "https://github.com/LTREB-reservoirs",
@@ -47,6 +48,7 @@
       "MixedAlgae_ugL_sample_shallowest",
       "Daily",
       "P1D",
+      "bvre",
       "fcre"
     ],
     "table:columns": [
@@ -209,7 +211,7 @@
       "type": "text/plain",
       "title": "Model Sites",
       "href": "sites.csv",
-      "description": "fcre"
+      "description": "bvre, fcre"
     },
     "4": {
       "type": "application/x-parquet",
