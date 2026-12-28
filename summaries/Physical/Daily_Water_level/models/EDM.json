@@ -5,20 +5,21 @@
   ],
   "type": "Feature",
   "id": "EDM_WaterLevel_m_mean_P1D_summaries",
-  "bbox": [-79.8159, 37.3129, -79.8159, 37.3129],
+  "bbox": [-79.8372, 37.3032, -79.8159, 37.3129],
   "geometry": {
     "type": "MultiPoint",
     "coordinates": [
-      [-79.8159, 37.3129]
+      [-79.8159, 37.3129],
+      [-79.8372, 37.3032]
     ]
   },
   "properties": {
     "title": "EDM",
-    "description": "All summaries for the Daily_Water_level variable for the EDM model. Information for the model is provided as follows: Simplex projection (rEDM) in a state space rebuilt from each series' own history, with the embedding dimension chosen by prediction skill. The forecast is a normal distribution whose spread grows with the square root of the lead time. A benchmark kept by the VERA team. Changes from the v1 submissions: rewritten for v2 as one model for each site, variable and position (z, z_ref) of every variable the challenge configures, replacing v1's fixed list of variables and depths; each forecast covers the days after the reference date; fitted to the last three years.. The model predicts this variable at the following sites: bvre. Summaries are the forecast statistics of the raw forecasts (i.e., mean, median, confidence intervals).",
-    "datetime": "2026-12-26T00:00:00Z",
-    "updated": "2026-12-26T00:00:00Z",
+    "description": "All summaries for the Daily_Water_level variable for the EDM model. Information for the model is provided as follows: Simplex projection (rEDM) in a state space rebuilt from each series' own history, with the embedding dimension chosen by prediction skill. The forecast is a normal distribution whose spread grows with the square root of the lead time. A benchmark kept by the VERA team. Changes from the v1 submissions: rewritten for v2 as one model for each site, variable and position (z, z_ref) of every variable the challenge configures, replacing v1's fixed list of variables and depths; each forecast covers the days after the reference date; fitted to the last three years.. The model predicts this variable at the following sites: bvre, fcre. Summaries are the forecast statistics of the raw forecasts (i.e., mean, median, confidence intervals).",
+    "datetime": "2026-12-27T00:00:00Z",
+    "updated": "2026-12-27T00:00:00Z",
     "start_datetime": "2026-12-03T00:00:00Z",
-    "end_datetime": "2027-01-30T00:00:00Z",
+    "end_datetime": "2027-01-31T00:00:00Z",
     "providers": [
       {
         "url": "https://github.com/LTREB-reservoirs",
@@ -47,7 +48,8 @@
       "WaterLevel_m_mean",
       "Daily",
       "P1D",
-      "bvre"
+      "bvre",
+      "fcre"
     ],
     "table:columns": [
       {
@@ -209,7 +211,7 @@
       "type": "text/plain",
       "title": "Model Sites",
       "href": "sites.csv",
-      "description": "bvre"
+      "description": "bvre, fcre"
     },
     "4": {
       "type": "application/x-parquet",
